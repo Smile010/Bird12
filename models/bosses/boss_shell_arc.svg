@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>boss_shell_arc</title>
-  <path d="M214.27,41.73 A122 122 0 0 1 214.27,214.27 L191.64,191.64 A90 90 0 0 0 191.64,64.36 Z" fill="#FF5A3C" stroke="#FFC15E" stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M211.53,62.74 A106 106 0 0 1 211.53,193.26" fill="none" stroke="#B3242C" stroke-width="3" stroke-dasharray="10 8"/>
-  <circle cx="219.8" cy="75" r="4" fill="#FFC15E"/>
-  <circle cx="234" cy="128" r="4" fill="#FFC15E"/>
-  <circle cx="219.8" cy="181" r="4" fill="#FFC15E"/>
-</svg>

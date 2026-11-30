@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>planet_ringed</title>
-  <defs><radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#A890FF" stop-opacity="0.22"/><stop offset="0.4" stop-color="#A890FF" stop-opacity="0.22"/><stop offset="1" stop-color="#A890FF" stop-opacity="0"/></radialGradient></defs>
-  <circle cx="128" cy="128" r="128" fill="url(#glow)"/>
-  <defs><radialGradient id="body" cx="0.5" cy="0.5" r="0.5" fx="0.35" fy="0.3"><stop offset="0" stop-color="#D4CCFF" stop-opacity="1"/><stop offset="0.6" stop-color="#A890FF" stop-opacity="1"/><stop offset="1" stop-color="#434A7E" stop-opacity="1"/></radialGradient></defs>
-  <g transform="rotate(-18 128 128)"><path d="M10,128 A118 30 0 0 1 246,128" fill="none" stroke="#434A7E" stroke-width="10" stroke-linecap="round"/><path d="M30,128 A98 24 0 0 1 226,128" fill="none" stroke="#A890FF" stroke-opacity="0.6" stroke-width="4" stroke-linecap="round"/><circle cx="128" cy="128" r="62" fill="url(#body)"/><path d="M68,142 Q128,158 188,142" fill="none" stroke="#434A7E" stroke-opacity="0.5" stroke-width="6"/><path d="M246,128 A118 30 0 0 1 10,128" fill="none" stroke="#434A7E" stroke-width="10" stroke-linecap="round"/><path d="M226,128 A98 24 0 0 1 30,128" fill="none" stroke="#A890FF" stroke-opacity="0.6" stroke-width="4" stroke-linecap="round"/></g>
-</svg>

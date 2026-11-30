@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <title>spike_single</title>
-  <polygon points="32,4 60,60 4,60" fill="#FF5A3C" stroke="#FFC15E" stroke-width="2" stroke-linejoin="round"/>
-  <polygon points="32,22 46,52 18,52" fill="#FFC15E" fill-opacity="0.45"/>
-</svg>

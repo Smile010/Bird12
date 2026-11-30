@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <title>beat_square</title>
-  <defs><radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FF5A3C" stop-opacity="0.3"/><stop offset="0.5" stop-color="#FF5A3C" stop-opacity="0.3"/><stop offset="1" stop-color="#FF5A3C" stop-opacity="0"/></radialGradient></defs>
-  <circle cx="64" cy="64" r="64" fill="url(#glow)"/>
-  <rect x="10" y="10" width="108" height="108" rx="10" fill="none" stroke="#FF5A3C" stroke-width="6"/>
-  <rect x="30" y="30" width="68" height="68" rx="6" fill="#FF5A3C"/>
-  <rect x="46" y="46" width="36" height="36" rx="4" fill="#FFC15E"/>
-  <rect x="58" y="58" width="12" height="12" fill="#FFF6EC"/>
-</svg>

@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <title>player_shield</title>
-  <circle cx="32" cy="32" r="27" fill="#4FF0D2" fill-opacity="0.12"/>
-  <circle cx="32" cy="32" r="27" fill="none" stroke="#4FF0D2" stroke-width="3" stroke-opacity="0.85"/>
-  <circle cx="32" cy="32" r="27" fill="none" stroke="#FFF6EC" stroke-width="1" stroke-opacity="0.6"/>
-  <polygon points="32,19 45,32 32,45 19,32" fill="#4FF0D2" stroke="#FFF6EC" stroke-opacity="0.4" stroke-width="1.5"/>
-  <polygon points="32,26.54 37.46,32 32,37.46 26.54,32" fill="#FFF6EC" fill-opacity="0.9"/>
-</svg>

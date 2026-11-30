@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <title>warning_sign</title>
-  <polygon points="64,12 120,110 8,110" fill="#FF5A3C" fill-opacity="0.15" stroke="#FF5A3C" stroke-width="8" stroke-linejoin="round"/>
-  <rect x="58" y="42" width="12" height="40" rx="6" fill="#FF5A3C"/>
-  <circle cx="64" cy="96" r="7" fill="#FF5A3C"/>
-</svg>

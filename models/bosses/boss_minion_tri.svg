@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <title>boss_minion_tri</title>
-  <defs><radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FF5A3C" stop-opacity="0.3"/><stop offset="0.45" stop-color="#FF5A3C" stop-opacity="0.17"/><stop offset="1" stop-color="#FF5A3C" stop-opacity="0"/></radialGradient></defs>
-  <circle cx="32" cy="32" r="32" fill="url(#glow)"/>
-  <polygon points="60,32 10,8 20,32 10,56" fill="#FF5A3C" stroke="#FFC15E" stroke-width="2.5" stroke-linejoin="round"/>
-  <circle cx="34" cy="32" r="5" fill="#FFF6EC"/>
-</svg>

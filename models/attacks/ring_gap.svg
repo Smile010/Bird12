@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>ring_gap</title>
-  <path d="M237.12,191 A126 126 0 1 1 237.12,65 L205.94,83 A90 90 0 1 0 205.94,173 Z" fill="#FF5A3C" fill-opacity="0.18"/>
-  <path d="M228.46,186 A116 116 0 1 1 228.46,70 L214.6,78 A100 100 0 1 0 214.6,178 Z" fill="#FF5A3C" stroke="#FFC15E" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M221.53,182 A108 108 0 1 1 221.53,74" fill="none" stroke="#FFF6EC" stroke-width="2.5" stroke-opacity="0.85"/>
-</svg>

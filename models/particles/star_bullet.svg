@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
-  <title>star_bullet</title>
-  <defs><radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FF5A3C" stop-opacity="0.4"/><stop offset="0.45" stop-color="#FF5A3C" stop-opacity="0.22"/><stop offset="1" stop-color="#FF5A3C" stop-opacity="0"/></radialGradient></defs>
-  <circle cx="24" cy="24" r="24" fill="url(#glow)"/>
-  <polygon points="24,2 29.58,16.31 44.92,17.2 33.04,26.94 36.93,41.8 24,33.5 11.07,41.8 14.96,26.94 3.08,17.2 18.42,16.31" fill="#FF5A3C" stroke="#FFC15E" stroke-width="2.5" stroke-linejoin="round"/>
-  <circle cx="24" cy="24" r="4" fill="#FFF6EC"/>
-</svg>

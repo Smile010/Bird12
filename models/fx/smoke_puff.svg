@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <title>smoke_puff</title>
-  <circle cx="26" cy="36" r="16" fill="#434A7E" fill-opacity="0.6"/>
-  <circle cx="40" cy="30" r="18" fill="#434A7E" fill-opacity="0.6"/>
-  <circle cx="34" cy="42" r="14" fill="#434A7E" fill-opacity="0.5"/>
-  <circle cx="36" cy="26" r="8" fill="#9EA6D8" fill-opacity="0.35"/>
-</svg>

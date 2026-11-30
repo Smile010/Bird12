@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="16" viewBox="0 0 64 16">
-  <title>streak</title>
-  <defs><linearGradient id="tail" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF5A3C" stop-opacity="0"/><stop offset="0.7" stop-color="#FF5A3C" stop-opacity="0.8"/><stop offset="1" stop-color="#FFC15E" stop-opacity="1"/></linearGradient></defs>
-  <rect x="0" y="4" width="64" height="8" rx="4" fill="url(#tail)"/>
-  <circle cx="58" cy="8" r="5" fill="#FFF6EC"/>
-</svg>

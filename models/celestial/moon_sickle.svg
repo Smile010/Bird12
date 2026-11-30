@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>moon_sickle</title>
-  <path d="M128,36 A92 92 0 0 0 128,220 A46 92 0 0 1 128,36 Z" fill="none" stroke="#FF5A3C" stroke-opacity="0.1" stroke-width="28" stroke-linejoin="round"/>
-  <path d="M128,36 A92 92 0 0 0 128,220 A46 92 0 0 1 128,36 Z" fill="none" stroke="#FF5A3C" stroke-opacity="0.18" stroke-width="14" stroke-linejoin="round"/>
-  <defs><radialGradient id="surface" gradientUnits="userSpaceOnUse" cx="128" cy="128" r="92" fx="70" fy="90"><stop offset="0" stop-color="#FFC15E" stop-opacity="1"/><stop offset="0.6" stop-color="#FF5A3C" stop-opacity="1"/><stop offset="1" stop-color="#B3242C" stop-opacity="1"/></radialGradient></defs>
-  <path d="M128,36 A92 92 0 0 0 128,220 A46 92 0 0 1 128,36 Z" fill="url(#surface)" stroke="#FFC15E" stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M82.11,193.53 A80 80 0 0 1 82.11,62.47" fill="none" stroke="#FFF6EC" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round"/>
-</svg>

@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
-  <title>player_square</title>
-  <defs><radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#4FF0D2" stop-opacity="0.4"/><stop offset="0.45" stop-color="#4FF0D2" stop-opacity="0.22"/><stop offset="1" stop-color="#4FF0D2" stop-opacity="0"/></radialGradient></defs>
-  <circle cx="24" cy="24" r="24" fill="url(#glow)"/>
-  <rect x="12" y="12" width="24" height="24" rx="3.36" fill="#4FF0D2" stroke="#FFF6EC" stroke-opacity="0.4" stroke-width="1.5" stroke-linejoin="round"/>
-  <rect x="18.96" y="18.96" width="10.08" height="10.08" rx="1.41" fill="#FFF6EC" fill-opacity="0.9"/>
-</svg>

@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
-  <title>trail_dot</title>
-  <defs><radialGradient id="g" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#4FF0D2" stop-opacity="0.9"/><stop offset="1" stop-color="#4FF0D2" stop-opacity="0"/></radialGradient></defs>
-  <circle cx="8" cy="8" r="8" fill="url(#g)"/>
-</svg>

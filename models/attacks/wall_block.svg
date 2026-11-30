@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <title>wall_block</title>
-  <rect x="8" y="8" width="112" height="112" rx="10" fill="#FF5A3C" stroke="#FFC15E" stroke-width="3"/>
-  <rect x="26" y="26" width="76" height="76" rx="6" fill="#B3242C" fill-opacity="0.55"/>
-  <circle cx="22" cy="22" r="4" fill="#FFC15E"/>
-  <circle cx="106" cy="22" r="4" fill="#FFC15E"/>
-  <circle cx="22" cy="106" r="4" fill="#FFC15E"/>
-  <circle cx="106" cy="106" r="4" fill="#FFC15E"/>
-</svg>

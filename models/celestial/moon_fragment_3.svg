@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
-  <title>moon_fragment_3</title>
-  <defs><radialGradient id="surface" gradientUnits="userSpaceOnUse" cx="48" cy="48" r="40" fx="36" fy="32"><stop offset="0" stop-color="#FFF6EC" stop-opacity="1"/><stop offset="0.6" stop-color="#DDE2FF" stop-opacity="1"/><stop offset="1" stop-color="#9EA6D8" stop-opacity="1"/></radialGradient></defs>
-  <polygon points="87.01,52.83 67.46,79.95 29.86,69.21 16.16,48.03 26.73,14.53 70.57,23.52" fill="url(#surface)" stroke="#5B6399" stroke-width="2.5" stroke-linejoin="round"/>
-  <circle cx="51.39" cy="45.66" r="7.39" fill="#5B6399" fill-opacity="0.35" stroke="#9EA6D8" stroke-width="1.5"/>
-</svg>

@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>pulse_active</title>
-  <defs><radialGradient id="outer" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FF5A3C" stop-opacity="0.4"/><stop offset="0.87" stop-color="#FF5A3C" stop-opacity="0.4"/><stop offset="1" stop-color="#FF5A3C" stop-opacity="0"/></radialGradient></defs>
-  <circle cx="128" cy="128" r="128" fill="url(#outer)"/>
-  <defs><radialGradient id="fill" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFC15E" stop-opacity="0.95"/><stop offset="0.7" stop-color="#FF5A3C" stop-opacity="1"/><stop offset="1" stop-color="#FF5A3C" stop-opacity="1"/></radialGradient></defs>
-  <circle cx="128" cy="128" r="112" fill="url(#fill)"/>
-  <circle cx="128" cy="128" r="112" fill="none" stroke="#FFF6EC" stroke-width="3" stroke-opacity="0.9"/>
-</svg>

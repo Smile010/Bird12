@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <title>orb_large</title>
-  <defs><radialGradient id="orbGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FF5A3C" stop-opacity="0.6"/><stop offset="0.5" stop-color="#FF5A3C" stop-opacity="0.6"/><stop offset="1" stop-color="#FF5A3C" stop-opacity="0"/></radialGradient></defs>
-  <circle cx="64" cy="64" r="64" fill="url(#orbGlow)"/>
-  <circle cx="64" cy="64" r="32" fill="#FF5A3C"/>
-  <circle cx="64" cy="64" r="23.04" fill="none" stroke="#FFC15E" stroke-width="3.2"/>
-  <circle cx="64" cy="64" r="14.72" fill="#FFF6EC"/>
-</svg>

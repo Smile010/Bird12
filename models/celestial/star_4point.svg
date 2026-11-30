@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <title>star_4point</title>
-  <defs><radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFF6EC" stop-opacity="0.45"/><stop offset="0.45" stop-color="#FFF6EC" stop-opacity="0.25"/><stop offset="1" stop-color="#FFF6EC" stop-opacity="0"/></radialGradient></defs>
-  <circle cx="32" cy="32" r="32" fill="url(#glow)"/>
-  <polygon points="32,2 35.54,28.46 62,32 35.54,35.54 32,62 28.46,35.54 2,32 28.46,28.46" fill="#FFF6EC"/>
-  <polygon points="41.9,22.1 36,32 41.9,41.9 32,36 22.1,41.9 28,32 22.1,22.1 32,28" fill="#FFF6EC" fill-opacity="0.6"/>
-</svg>

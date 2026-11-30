@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
-  <title>ring_bullet</title>
-  <circle cx="24" cy="24" r="17" fill="none" stroke="#FF5A3C" stroke-opacity="0.3" stroke-width="12"/>
-  <circle cx="24" cy="24" r="17" fill="none" stroke="#FF5A3C" stroke-width="6"/>
-  <circle cx="24" cy="24" r="17" fill="none" stroke="#FFF6EC" stroke-width="1.5" stroke-opacity="0.9"/>
-</svg>

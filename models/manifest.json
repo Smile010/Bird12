@@ -1,50 +1,205 @@
 {
-  "version": 1,
+  "version": 2,
+  "game": "Lost Way Home",
+  "resolution": [
+    320,
+    180
+  ],
   "conventions": {
-    "anchor": "доля ширины и высоты; по умолчанию центр [0.5, 0.5]",
+    "anchor": "доля ширины и высоты; по умолчанию центр [0.5, 0.5], у фонов [0, 0]",
     "direction": "направленные модели смотрят вправо (+X)",
     "hitbox_units": "пиксели относительно точки привязки",
-    "harmful": "true — касание наносит урон игроку"
+    "harmful": "true — касание наносит урон игроку",
+    "scaling": "увеличивать целым множителем без сглаживания (nearest neighbor)"
   },
   "categories": {
+    "backgrounds": {
+      "title": "Фоны",
+      "description": "Сцены 320×180 по мотивам фото: туманная дорога днём и ночью, зелёный коридор."
+    },
     "celestial": {
-      "title": "Небесные тела",
-      "description": "Луны во всех фазах, солнце, кометы, метеоры. Декор и крупные атаки."
+      "title": "Луна и небо",
+      "description": "Луна во всех фазах, опасная луна, лунный серп, затмение, звёзды, метеоры."
     },
     "particles": {
       "title": "Частицы — маленькие атаки",
-      "description": "Пули, осколки, ноты и другие мелкие снаряды, которые летят пачками."
+      "description": "Пули, осколки, ноты, полумесяцы, стекло. Летят пачками."
     },
     "attacks": {
       "title": "Атаки",
-      "description": "Лазеры, стены, шипы, пилы, волны, взрывы. У многих есть пара «предупреждение → удар»."
+      "description": "Лазеры, стены, шипы, волны, взрывы, машина, фары, лампы. Многие — парой «предупреждение → удар»."
     },
     "bosses": {
       "title": "Боссы",
-      "description": "Геометрические детали для сборки боссов: ядра, оболочки, руки, приспешники."
+      "description": "Ядра, оболочки, руки, лунный босс, тени-преследователи, фонарь и табличка выхода."
     },
     "player": {
       "title": "Игрок",
-      "description": "Фигуры игрока, цвета для кооператива и состояния: урон, щит, призрак, рывок."
+      "description": "Огонёк, фигуры, цвета для кооператива, состояния: урон, щит, призрак, рывок."
+    },
+    "props": {
+      "title": "Окружение",
+      "description": "Фонари, дома, скамейка, забор, деревья в тумане, шкафчики, двери, таблички."
     },
     "fx": {
       "title": "Эффекты",
-      "description": "Свечения, вспышки, искры, полосы. Урона не наносят."
+      "description": "Свечения, вспышки, искры, клочья тумана, дождь. Урона не наносят."
     },
     "ui": {
       "title": "Интерфейс",
-      "description": "Здоровье, такт, прогресс уровня, контрольные точки, узлы карты уровней."
+      "description": "Здоровье, такт, прогресс, дом-цель, ключ, метки на карте."
     }
   },
   "models": [
     {
+      "id": "fog_field",
+      "category": "backgrounds",
+      "png": "backgrounds/fog_field.png",
+      "size": [
+        320,
+        180
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "scene",
+        "day"
+      ],
+      "description": "Туманное утро у дороги: асфальт с трещинами, бордюр, трава, силуэты домов и деревьев в дымке."
+    },
+    {
+      "id": "fog_field_night",
+      "category": "backgrounds",
+      "png": "backgrounds/fog_field_night.png",
+      "size": [
+        320,
+        180
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "scene",
+        "night"
+      ],
+      "description": "Та же дорога ночью: фонари в тумане, луна за дымкой, светятся далёкие окна."
+    },
+    {
+      "id": "green_corridor",
+      "category": "backgrounds",
+      "png": "backgrounds/green_corridor.png",
+      "size": [
+        320,
+        180
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "scene",
+        "indoor"
+      ],
+      "description": "Зелёный коридор: шкафчики, кирпичная стена, лампы, глянцевый пол, двери с табличкой выхода."
+    },
+    {
+      "id": "green_corridor_flicker",
+      "category": "backgrounds",
+      "png": "backgrounds/green_corridor_flicker.png",
+      "size": [
+        320,
+        180
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "scene",
+        "indoor",
+        "frame"
+      ],
+      "description": "Кадр мигания: часть ламп погасла. Чередуй с green_corridor."
+    },
+    {
+      "id": "green_corridor_dark",
+      "category": "backgrounds",
+      "png": "backgrounds/green_corridor_dark.png",
+      "size": [
+        320,
+        180
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "scene",
+        "indoor",
+        "frame"
+      ],
+      "description": "Свет выключен: горят только табличка выхода и свет за дверью."
+    },
+    {
+      "id": "fog_drift_day",
+      "category": "backgrounds",
+      "png": "backgrounds/fog_drift_day.png",
+      "size": [
+        320,
+        180
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "overlay",
+        "tile-x"
+      ],
+      "description": "Прозрачный слой тумана для дневной сцены. Бесшовный по горизонтали — двигай медленно."
+    },
+    {
+      "id": "fog_drift_night",
+      "category": "backgrounds",
+      "png": "backgrounds/fog_drift_night.png",
+      "size": [
+        320,
+        180
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "overlay",
+        "tile-x"
+      ],
+      "description": "Прозрачный слой тумана для ночной сцены. Бесшовный по горизонтали."
+    },
+    {
       "id": "moon_full",
       "category": "celestial",
-      "svg": "celestial/moon_full.svg",
-      "png": "png/celestial/moon_full.png",
+      "png": "celestial/moon_full.png",
       "size": [
-        256,
-        256
+        64,
+        64
       ],
       "anchor": [
         0.5,
@@ -56,16 +211,15 @@
         "decor",
         "twinkle"
       ],
-      "description": "Полная луна с кратерами и мягким ореолом. Фон или основа для атак."
+      "description": "Полная луна с кратерами и ореолом. Фон ночных уровней."
     },
     {
       "id": "moon_gibbous",
       "category": "celestial",
-      "svg": "celestial/moon_gibbous.svg",
-      "png": "png/celestial/moon_gibbous.png",
+      "png": "celestial/moon_gibbous.png",
       "size": [
-        256,
-        256
+        64,
+        64
       ],
       "anchor": [
         0.5,
@@ -76,16 +230,15 @@
       "tags": [
         "decor"
       ],
-      "description": "Растущая луна (почти полная)."
+      "description": "Почти полная луна."
     },
     {
       "id": "moon_half",
       "category": "celestial",
-      "svg": "celestial/moon_half.svg",
-      "png": "png/celestial/moon_half.png",
+      "png": "celestial/moon_half.png",
       "size": [
-        256,
-        256
+        64,
+        64
       ],
       "anchor": [
         0.5,
@@ -96,16 +249,15 @@
       "tags": [
         "decor"
       ],
-      "description": "Половина луны, неосвещённая часть едва видна."
+      "description": "Половина луны."
     },
     {
       "id": "moon_crescent",
       "category": "celestial",
-      "svg": "celestial/moon_crescent.svg",
-      "png": "png/celestial/moon_crescent.png",
+      "png": "celestial/moon_crescent.png",
       "size": [
-        256,
-        256
+        64,
+        64
       ],
       "anchor": [
         0.5,
@@ -121,11 +273,10 @@
     {
       "id": "moon_thin_crescent",
       "category": "celestial",
-      "svg": "celestial/moon_thin_crescent.svg",
-      "png": "png/celestial/moon_thin_crescent.png",
+      "png": "celestial/moon_thin_crescent.png",
       "size": [
-        256,
-        256
+        64,
+        64
       ],
       "anchor": [
         0.5,
@@ -141,11 +292,10 @@
     {
       "id": "moon_hazard",
       "category": "celestial",
-      "svg": "celestial/moon_hazard.svg",
-      "png": "png/celestial/moon_hazard.png",
+      "png": "celestial/moon_hazard.png",
       "size": [
-        256,
-        256
+        64,
+        64
       ],
       "anchor": [
         0.5,
@@ -155,7 +305,7 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 92,
+          "r": 21,
           "x": 0,
           "y": 0
         }
@@ -163,16 +313,15 @@
       "tags": [
         "spin"
       ],
-      "description": "Раскалённая луна с трещинами. Катится или падает на игрока как крупная атака."
+      "description": "Раскалённая луна с трещинами: катится или падает как крупная атака."
     },
     {
       "id": "moon_sickle",
       "category": "celestial",
-      "svg": "celestial/moon_sickle.svg",
-      "png": "png/celestial/moon_sickle.png",
+      "png": "celestial/moon_sickle.png",
       "size": [
-        256,
-        256
+        64,
+        64
       ],
       "anchor": [
         0.5,
@@ -181,105 +330,10 @@
       "harmful": true,
       "hitbox": [
         {
-          "type": "poly",
-          "points": [
-            [
-              -0.0,
-              -92.0
-            ],
-            [
-              -23.8,
-              -88.9
-            ],
-            [
-              -46.0,
-              -79.7
-            ],
-            [
-              -65.1,
-              -65.1
-            ],
-            [
-              -79.7,
-              -46.0
-            ],
-            [
-              -88.9,
-              -23.8
-            ],
-            [
-              -92.0,
-              0.0
-            ],
-            [
-              -88.9,
-              23.8
-            ],
-            [
-              -79.7,
-              46.0
-            ],
-            [
-              -65.1,
-              65.1
-            ],
-            [
-              -46.0,
-              79.7
-            ],
-            [
-              -23.8,
-              88.9
-            ],
-            [
-              0.0,
-              92.0
-            ],
-            [
-              -25.4,
-              76.7
-            ],
-            [
-              -34.3,
-              61.3
-            ],
-            [
-              -39.8,
-              46.0
-            ],
-            [
-              -43.4,
-              30.7
-            ],
-            [
-              -45.4,
-              15.3
-            ],
-            [
-              -46.0,
-              0.0
-            ],
-            [
-              -45.4,
-              -15.3
-            ],
-            [
-              -43.4,
-              -30.7
-            ],
-            [
-              -39.8,
-              -46.0
-            ],
-            [
-              -34.3,
-              -61.3
-            ],
-            [
-              -25.4,
-              -76.7
-            ]
-          ]
+          "type": "circle",
+          "r": 10,
+          "x": -14.0,
+          "y": 0.0
         }
       ],
       "tags": [
@@ -290,11 +344,10 @@
     {
       "id": "moon_eclipse",
       "category": "celestial",
-      "svg": "celestial/moon_eclipse.svg",
-      "png": "png/celestial/moon_eclipse.png",
+      "png": "celestial/moon_eclipse.png",
       "size": [
-        256,
-        256
+        64,
+        64
       ],
       "anchor": [
         0.5,
@@ -311,11 +364,10 @@
     {
       "id": "moon_fragment_1",
       "category": "celestial",
-      "svg": "celestial/moon_fragment_1.svg",
-      "png": "png/celestial/moon_fragment_1.png",
+      "png": "celestial/moon_fragment_1.png",
       "size": [
-        96,
-        96
+        24,
+        24
       ],
       "anchor": [
         0.5,
@@ -332,11 +384,10 @@
     {
       "id": "moon_fragment_2",
       "category": "celestial",
-      "svg": "celestial/moon_fragment_2.svg",
-      "png": "png/celestial/moon_fragment_2.png",
+      "png": "celestial/moon_fragment_2.png",
       "size": [
-        96,
-        96
+        24,
+        24
       ],
       "anchor": [
         0.5,
@@ -353,11 +404,10 @@
     {
       "id": "moon_fragment_3",
       "category": "celestial",
-      "svg": "celestial/moon_fragment_3.svg",
-      "png": "png/celestial/moon_fragment_3.png",
+      "png": "celestial/moon_fragment_3.png",
       "size": [
-        96,
-        96
+        24,
+        24
       ],
       "anchor": [
         0.5,
@@ -372,41 +422,12 @@
       "description": "Обломок разбитой луны (декор после взрыва)."
     },
     {
-      "id": "sun_flare",
+      "id": "star_tiny",
       "category": "celestial",
-      "svg": "celestial/sun_flare.svg",
-      "png": "png/celestial/sun_flare.png",
+      "png": "celestial/star_tiny.png",
       "size": [
-        256,
-        256
-      ],
-      "anchor": [
-        0.5,
-        0.5
-      ],
-      "harmful": true,
-      "hitbox": [
-        {
-          "type": "circle",
-          "r": 62,
-          "x": 0,
-          "y": 0
-        }
-      ],
-      "tags": [
-        "spin",
-        "pulse"
-      ],
-      "description": "Солнце с лучами. Пульсирует в такт и обжигает при касании."
-    },
-    {
-      "id": "planet_ringed",
-      "category": "celestial",
-      "svg": "celestial/planet_ringed.svg",
-      "png": "png/celestial/planet_ringed.png",
-      "size": [
-        256,
-        256
+        3,
+        3
       ],
       "anchor": [
         0.5,
@@ -415,18 +436,38 @@
       "harmful": false,
       "hitbox": null,
       "tags": [
-        "decor"
+        "decor",
+        "twinkle"
       ],
-      "description": "Планета с кольцом. Фоновый объект."
+      "description": "Крошечная звезда для фона."
+    },
+    {
+      "id": "star_small",
+      "category": "celestial",
+      "png": "celestial/star_small.png",
+      "size": [
+        5,
+        5
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor",
+        "twinkle"
+      ],
+      "description": "Маленькая звезда."
     },
     {
       "id": "star_4point",
       "category": "celestial",
-      "svg": "celestial/star_4point.svg",
-      "png": "png/celestial/star_4point.png",
+      "png": "celestial/star_4point.png",
       "size": [
-        64,
-        64
+        9,
+        9
       ],
       "anchor": [
         0.5,
@@ -438,37 +479,15 @@
         "decor",
         "twinkle"
       ],
-      "description": "Четырёхлучевая звезда-блик для фона."
+      "description": "Звезда-блик с четырьмя лучами."
     },
     {
-      "id": "star_5point",
+      "id": "falling_star",
       "category": "celestial",
-      "svg": "celestial/star_5point.svg",
-      "png": "png/celestial/star_5point.png",
+      "png": "celestial/falling_star.png",
       "size": [
-        64,
-        64
-      ],
-      "anchor": [
-        0.5,
-        0.5
-      ],
-      "harmful": false,
-      "hitbox": null,
-      "tags": [
-        "decor",
-        "twinkle"
-      ],
-      "description": "Пятиконечная звезда для фона."
-    },
-    {
-      "id": "comet",
-      "category": "celestial",
-      "svg": "celestial/comet.svg",
-      "png": "png/celestial/comet.png",
-      "size": [
-        256,
-        96
+        48,
+        16
       ],
       "anchor": [
         0.5,
@@ -478,292 +497,23 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 18,
-          "x": 72.0,
+          "r": 3,
+          "x": 17.0,
           "y": 0.0
         }
       ],
       "tags": [
         "directional"
       ],
-      "description": "Комета с хвостом, летит вправо. Опасна только голова."
+      "description": "Падающая звезда, летит вправо. Опасна голова."
     },
     {
       "id": "meteor_1",
       "category": "celestial",
-      "svg": "celestial/meteor_1.svg",
-      "png": "png/celestial/meteor_1.png",
+      "png": "celestial/meteor_1.png",
       "size": [
-        96,
-        96
-      ],
-      "anchor": [
-        0.5,
-        0.5
-      ],
-      "harmful": true,
-      "hitbox": [
-        {
-          "type": "circle",
-          "r": 34,
-          "x": 0,
-          "y": 0
-        }
-      ],
-      "tags": [
-        "spin"
-      ],
-      "description": "Раскалённый метеор неправильной формы. Падает и вращается."
-    },
-    {
-      "id": "meteor_2",
-      "category": "celestial",
-      "svg": "celestial/meteor_2.svg",
-      "png": "png/celestial/meteor_2.png",
-      "size": [
-        96,
-        96
-      ],
-      "anchor": [
-        0.5,
-        0.5
-      ],
-      "harmful": true,
-      "hitbox": [
-        {
-          "type": "circle",
-          "r": 34,
-          "x": 0,
-          "y": 0
-        }
-      ],
-      "tags": [
-        "spin"
-      ],
-      "description": "Раскалённый метеор неправильной формы. Падает и вращается."
-    },
-    {
-      "id": "meteor_3",
-      "category": "celestial",
-      "svg": "celestial/meteor_3.svg",
-      "png": "png/celestial/meteor_3.png",
-      "size": [
-        96,
-        96
-      ],
-      "anchor": [
-        0.5,
-        0.5
-      ],
-      "harmful": true,
-      "hitbox": [
-        {
-          "type": "circle",
-          "r": 34,
-          "x": 0,
-          "y": 0
-        }
-      ],
-      "tags": [
-        "spin"
-      ],
-      "description": "Раскалённый метеор неправильной формы. Падает и вращается."
-    },
-    {
-      "id": "black_hole",
-      "category": "celestial",
-      "svg": "celestial/black_hole.svg",
-      "png": "png/celestial/black_hole.png",
-      "size": [
-        256,
-        256
-      ],
-      "anchor": [
-        0.5,
-        0.5
-      ],
-      "harmful": false,
-      "hitbox": null,
-      "tags": [
-        "decor",
-        "spin"
-      ],
-      "description": "Чёрная дыра с аккреционным диском. Фон или центр притяжения."
-    },
-    {
-      "id": "orb_small",
-      "category": "particles",
-      "svg": "particles/orb_small.svg",
-      "png": "png/particles/orb_small.png",
-      "size": [
-        32,
-        32
-      ],
-      "anchor": [
-        0.5,
-        0.5
-      ],
-      "harmful": true,
-      "hitbox": [
-        {
-          "type": "circle",
-          "r": 7,
-          "x": 0,
-          "y": 0
-        }
-      ],
-      "tags": [
-        "bullet"
-      ],
-      "description": "Маленькая светящаяся пуля — основной снаряд."
-    },
-    {
-      "id": "orb_medium",
-      "category": "particles",
-      "svg": "particles/orb_medium.svg",
-      "png": "png/particles/orb_medium.png",
-      "size": [
-        64,
-        64
-      ],
-      "anchor": [
-        0.5,
-        0.5
-      ],
-      "harmful": true,
-      "hitbox": [
-        {
-          "type": "circle",
-          "r": 13,
-          "x": 0,
-          "y": 0
-        }
-      ],
-      "tags": [
-        "bullet"
-      ],
-      "description": "Средняя пуля."
-    },
-    {
-      "id": "orb_large",
-      "category": "particles",
-      "svg": "particles/orb_large.svg",
-      "png": "png/particles/orb_large.png",
-      "size": [
-        128,
-        128
-      ],
-      "anchor": [
-        0.5,
-        0.5
-      ],
-      "harmful": true,
-      "hitbox": [
-        {
-          "type": "circle",
-          "r": 29,
-          "x": 0,
-          "y": 0
-        }
-      ],
-      "tags": [
-        "bullet",
-        "pulse"
-      ],
-      "description": "Крупный шар; при ударе распадается на мелкие пули."
-    },
-    {
-      "id": "pellet_round",
-      "category": "particles",
-      "svg": "particles/pellet_round.svg",
-      "png": "png/particles/pellet_round.png",
-      "size": [
-        32,
-        32
-      ],
-      "anchor": [
-        0.5,
-        0.5
-      ],
-      "harmful": true,
-      "hitbox": [
-        {
-          "type": "circle",
-          "r": 10,
-          "x": 0,
-          "y": 0
-        }
-      ],
-      "tags": [
-        "bullet"
-      ],
-      "description": "Круглая «твёрдая» пуля с ободком."
-    },
-    {
-      "id": "pellet_square",
-      "category": "particles",
-      "svg": "particles/pellet_square.svg",
-      "png": "png/particles/pellet_square.png",
-      "size": [
-        32,
-        32
-      ],
-      "anchor": [
-        0.5,
-        0.5
-      ],
-      "harmful": true,
-      "hitbox": [
-        {
-          "type": "rect",
-          "w": 18,
-          "h": 18,
-          "x": 0,
-          "y": 0
-        }
-      ],
-      "tags": [
-        "bullet",
-        "spin"
-      ],
-      "description": "Квадратная пуля."
-    },
-    {
-      "id": "pellet_diamond",
-      "category": "particles",
-      "svg": "particles/pellet_diamond.svg",
-      "png": "png/particles/pellet_diamond.png",
-      "size": [
-        32,
-        32
-      ],
-      "anchor": [
-        0.5,
-        0.5
-      ],
-      "harmful": true,
-      "hitbox": [
-        {
-          "type": "circle",
-          "r": 9,
-          "x": 0,
-          "y": 0
-        }
-      ],
-      "tags": [
-        "bullet",
-        "spin"
-      ],
-      "description": "Ромбовидная пуля."
-    },
-    {
-      "id": "pellet_triangle",
-      "category": "particles",
-      "svg": "particles/pellet_triangle.svg",
-      "png": "png/particles/pellet_triangle.png",
-      "size": [
-        32,
-        32
+        24,
+        24
       ],
       "anchor": [
         0.5,
@@ -779,16 +529,118 @@
         }
       ],
       "tags": [
-        "bullet",
-        "directional"
+        "spin"
       ],
-      "description": "Треугольная пуля, остриё смотрит по направлению полёта."
+      "description": "Раскалённый метеор: падает и вращается."
     },
     {
-      "id": "pellet_hex",
+      "id": "meteor_2",
+      "category": "celestial",
+      "png": "celestial/meteor_2.png",
+      "size": [
+        24,
+        24
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 8,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "spin"
+      ],
+      "description": "Раскалённый метеор: падает и вращается."
+    },
+    {
+      "id": "meteor_3",
+      "category": "celestial",
+      "png": "celestial/meteor_3.png",
+      "size": [
+        24,
+        24
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 8,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "spin"
+      ],
+      "description": "Раскалённый метеор: падает и вращается."
+    },
+    {
+      "id": "orb_small",
       "category": "particles",
-      "svg": "particles/pellet_hex.svg",
-      "png": "png/particles/pellet_hex.png",
+      "png": "particles/orb_small.png",
+      "size": [
+        8,
+        8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 2.5,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "bullet"
+      ],
+      "description": "Маленькая пуля — основной снаряд."
+    },
+    {
+      "id": "orb_medium",
+      "category": "particles",
+      "png": "particles/orb_medium.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 5,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "bullet"
+      ],
+      "description": "Средняя пуля."
+    },
+    {
+      "id": "orb_large",
+      "category": "particles",
+      "png": "particles/orb_large.png",
       "size": [
         32,
         32
@@ -801,7 +653,142 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 10,
+          "r": 11,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "bullet",
+        "pulse"
+      ],
+      "description": "Крупный шар: при ударе распадается на мелкие пули."
+    },
+    {
+      "id": "pellet_round",
+      "category": "particles",
+      "png": "particles/pellet_round.png",
+      "size": [
+        8,
+        8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 2.5,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "bullet"
+      ],
+      "description": "Круглая «твёрдая» пуля."
+    },
+    {
+      "id": "pellet_square",
+      "category": "particles",
+      "png": "particles/pellet_square.png",
+      "size": [
+        8,
+        8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 4,
+          "h": 4,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "bullet",
+        "spin"
+      ],
+      "description": "Квадратная пуля."
+    },
+    {
+      "id": "pellet_diamond",
+      "category": "particles",
+      "png": "particles/pellet_diamond.png",
+      "size": [
+        8,
+        8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 2.5,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "bullet",
+        "spin"
+      ],
+      "description": "Ромбовидная пуля."
+    },
+    {
+      "id": "pellet_triangle",
+      "category": "particles",
+      "png": "particles/pellet_triangle.png",
+      "size": [
+        8,
+        8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 2.5,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "bullet",
+        "directional"
+      ],
+      "description": "Треугольная пуля, остриё по направлению полёта."
+    },
+    {
+      "id": "pellet_hex",
+      "category": "particles",
+      "png": "particles/pellet_hex.png",
+      "size": [
+        8,
+        8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 2.5,
           "x": 0,
           "y": 0
         }
@@ -815,11 +802,10 @@
     {
       "id": "spark",
       "category": "particles",
-      "svg": "particles/spark.svg",
-      "png": "png/particles/spark.png",
+      "png": "particles/spark.png",
       "size": [
-        32,
-        32
+        7,
+        7
       ],
       "anchor": [
         0.5,
@@ -829,7 +815,7 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 4,
+          "r": 1.5,
           "x": 0,
           "y": 0
         }
@@ -843,11 +829,10 @@
     {
       "id": "shard_1",
       "category": "particles",
-      "svg": "particles/shard_1.svg",
-      "png": "png/particles/shard_1.png",
+      "png": "particles/shard_1.png",
       "size": [
-        48,
-        48
+        12,
+        12
       ],
       "anchor": [
         0.5,
@@ -857,10 +842,10 @@
       "hitbox": [
         {
           "type": "rect",
-          "w": 34,
-          "h": 10,
-          "x": 4.0,
-          "y": 0.0
+          "w": 8,
+          "h": 3,
+          "x": 0,
+          "y": 0
         }
       ],
       "tags": [
@@ -872,11 +857,10 @@
     {
       "id": "shard_2",
       "category": "particles",
-      "svg": "particles/shard_2.svg",
-      "png": "png/particles/shard_2.png",
+      "png": "particles/shard_2.png",
       "size": [
-        48,
-        48
+        12,
+        12
       ],
       "anchor": [
         0.5,
@@ -886,10 +870,10 @@
       "hitbox": [
         {
           "type": "rect",
-          "w": 34,
-          "h": 10,
-          "x": 4.0,
-          "y": 0.0
+          "w": 8,
+          "h": 3,
+          "x": 0,
+          "y": 0
         }
       ],
       "tags": [
@@ -901,11 +885,10 @@
     {
       "id": "shard_3",
       "category": "particles",
-      "svg": "particles/shard_3.svg",
-      "png": "png/particles/shard_3.png",
+      "png": "particles/shard_3.png",
       "size": [
-        48,
-        48
+        12,
+        12
       ],
       "anchor": [
         0.5,
@@ -915,10 +898,10 @@
       "hitbox": [
         {
           "type": "rect",
-          "w": 34,
-          "h": 10,
-          "x": 4.0,
-          "y": 0.0
+          "w": 8,
+          "h": 3,
+          "x": 0,
+          "y": 0
         }
       ],
       "tags": [
@@ -930,11 +913,10 @@
     {
       "id": "needle",
       "category": "particles",
-      "svg": "particles/needle.svg",
-      "png": "png/particles/needle.png",
+      "png": "particles/needle.png",
       "size": [
-        64,
-        16
+        16,
+        5
       ],
       "anchor": [
         0.5,
@@ -944,8 +926,8 @@
       "hitbox": [
         {
           "type": "rect",
-          "w": 56,
-          "h": 6,
+          "w": 13,
+          "h": 2,
           "x": 0,
           "y": 0
         }
@@ -959,11 +941,10 @@
     {
       "id": "ring_bullet",
       "category": "particles",
-      "svg": "particles/ring_bullet.svg",
-      "png": "png/particles/ring_bullet.png",
+      "png": "particles/ring_bullet.png",
       "size": [
-        48,
-        48
+        12,
+        12
       ],
       "anchor": [
         0.5,
@@ -973,7 +954,7 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 20,
+          "r": 4.5,
           "x": 0,
           "y": 0
         }
@@ -987,11 +968,10 @@
     {
       "id": "star_bullet",
       "category": "particles",
-      "svg": "particles/star_bullet.svg",
-      "png": "png/particles/star_bullet.png",
+      "png": "particles/star_bullet.png",
       "size": [
-        48,
-        48
+        12,
+        12
       ],
       "anchor": [
         0.5,
@@ -1001,7 +981,7 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 14,
+          "r": 3.5,
           "x": 0,
           "y": 0
         }
@@ -1015,11 +995,10 @@
     {
       "id": "arrow_bullet",
       "category": "particles",
-      "svg": "particles/arrow_bullet.svg",
-      "png": "png/particles/arrow_bullet.png",
+      "png": "particles/arrow_bullet.png",
       "size": [
-        48,
-        48
+        12,
+        12
       ],
       "anchor": [
         0.5,
@@ -1029,8 +1008,8 @@
       "hitbox": [
         {
           "type": "rect",
-          "w": 40,
-          "h": 14,
+          "w": 9,
+          "h": 3,
           "x": 0,
           "y": 0
         }
@@ -1044,11 +1023,10 @@
     {
       "id": "plus_bullet",
       "category": "particles",
-      "svg": "particles/plus_bullet.svg",
-      "png": "png/particles/plus_bullet.png",
+      "png": "particles/plus_bullet.png",
       "size": [
-        40,
-        40
+        9,
+        9
       ],
       "anchor": [
         0.5,
@@ -1058,7 +1036,7 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 12,
+          "r": 3,
           "x": 0,
           "y": 0
         }
@@ -1072,11 +1050,10 @@
     {
       "id": "note_bullet",
       "category": "particles",
-      "svg": "particles/note_bullet.svg",
-      "png": "png/particles/note_bullet.png",
+      "png": "particles/note_bullet.png",
       "size": [
-        48,
-        48
+        12,
+        12
       ],
       "anchor": [
         0.5,
@@ -1086,7 +1063,7 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 12,
+          "r": 3.5,
           "x": 0,
           "y": 0
         }
@@ -1100,11 +1077,10 @@
     {
       "id": "double_note_bullet",
       "category": "particles",
-      "svg": "particles/double_note_bullet.svg",
-      "png": "png/particles/double_note_bullet.png",
+      "png": "particles/double_note_bullet.png",
       "size": [
-        64,
-        64
+        16,
+        14
       ],
       "anchor": [
         0.5,
@@ -1114,7 +1090,7 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 22,
+          "r": 6,
           "x": 0,
           "y": 0
         }
@@ -1128,11 +1104,10 @@
     {
       "id": "crescent_bullet",
       "category": "particles",
-      "svg": "particles/crescent_bullet.svg",
-      "png": "png/particles/crescent_bullet.png",
+      "png": "particles/crescent_bullet.png",
       "size": [
-        48,
-        48
+        12,
+        12
       ],
       "anchor": [
         0.5,
@@ -1142,7 +1117,7 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 14,
+          "r": 3.5,
           "x": 0,
           "y": 0
         }
@@ -1156,11 +1131,37 @@
     {
       "id": "streak",
       "category": "particles",
-      "svg": "particles/streak.svg",
-      "png": "png/particles/streak.png",
+      "png": "particles/streak.png",
       "size": [
-        64,
-        16
+        16,
+        5
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 1.5,
+          "x": 5.5,
+          "y": 0.0
+        }
+      ],
+      "tags": [
+        "bullet",
+        "directional"
+      ],
+      "description": "Светящийся росчерк — быстрая пуля с хвостом."
+    },
+    {
+      "id": "bubble",
+      "category": "particles",
+      "png": "particles/bubble.png",
+      "size": [
+        12,
+        12
       ],
       "anchor": [
         0.5,
@@ -1171,24 +1172,23 @@
         {
           "type": "circle",
           "r": 5,
-          "x": 26.0,
-          "y": 0.0
+          "x": 0,
+          "y": 0
         }
       ],
       "tags": [
         "bullet",
-        "directional"
+        "pulse"
       ],
-      "description": "Светящийся росчерк — быстрая пуля с шлейфом."
+      "description": "Пузырь-пуля."
     },
     {
-      "id": "bubble",
+      "id": "glass_shard_1",
       "category": "particles",
-      "svg": "particles/bubble.svg",
-      "png": "png/particles/bubble.png",
+      "png": "particles/glass_shard_1.png",
       "size": [
-        48,
-        48
+        10,
+        10
       ],
       "anchor": [
         0.5,
@@ -1198,25 +1198,79 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 20,
+          "r": 3,
           "x": 0,
           "y": 0
         }
       ],
       "tags": [
         "bullet",
-        "pulse"
+        "spin"
       ],
-      "description": "Полупрозрачный пузырь-пуля."
+      "description": "Осколок разбитого стекла (из окон и ламп коридора)."
+    },
+    {
+      "id": "glass_shard_2",
+      "category": "particles",
+      "png": "particles/glass_shard_2.png",
+      "size": [
+        10,
+        10
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 3,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "bullet",
+        "spin"
+      ],
+      "description": "Осколок разбитого стекла (из окон и ламп коридора)."
+    },
+    {
+      "id": "static_pixel",
+      "category": "particles",
+      "png": "particles/static_pixel.png",
+      "size": [
+        6,
+        6
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 4,
+          "h": 4,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "bullet",
+        "flicker"
+      ],
+      "description": "Сбой-помеха: пиксельный глюк, летит рывками."
     },
     {
       "id": "debris_1",
       "category": "particles",
-      "svg": "particles/debris_1.svg",
-      "png": "png/particles/debris_1.png",
+      "png": "particles/debris_1.png",
       "size": [
-        24,
-        24
+        6,
+        6
       ],
       "anchor": [
         0.5,
@@ -1228,16 +1282,15 @@
         "fx",
         "spin"
       ],
-      "description": "Мелкий обломок после взрыва (без урона)."
+      "description": "Обломок после взрыва (без урона)."
     },
     {
       "id": "debris_2",
       "category": "particles",
-      "svg": "particles/debris_2.svg",
-      "png": "png/particles/debris_2.png",
+      "png": "particles/debris_2.png",
       "size": [
-        24,
-        24
+        6,
+        6
       ],
       "anchor": [
         0.5,
@@ -1249,16 +1302,15 @@
         "fx",
         "spin"
       ],
-      "description": "Мелкий обломок после взрыва (без урона)."
+      "description": "Обломок после взрыва (без урона)."
     },
     {
       "id": "debris_3",
       "category": "particles",
-      "svg": "particles/debris_3.svg",
-      "png": "png/particles/debris_3.png",
+      "png": "particles/debris_3.png",
       "size": [
-        24,
-        24
+        6,
+        6
       ],
       "anchor": [
         0.5,
@@ -1270,16 +1322,15 @@
         "fx",
         "spin"
       ],
-      "description": "Мелкий обломок после взрыва (без урона)."
+      "description": "Обломок после взрыва (без урона)."
     },
     {
       "id": "debris_4",
       "category": "particles",
-      "svg": "particles/debris_4.svg",
-      "png": "png/particles/debris_4.png",
+      "png": "particles/debris_4.png",
       "size": [
-        24,
-        24
+        6,
+        6
       ],
       "anchor": [
         0.5,
@@ -1291,16 +1342,15 @@
         "fx",
         "spin"
       ],
-      "description": "Мелкий обломок после взрыва (без урона)."
+      "description": "Обломок после взрыва (без урона)."
     },
     {
       "id": "laser_telegraph",
       "category": "attacks",
-      "svg": "attacks/laser_telegraph.svg",
-      "png": "png/attacks/laser_telegraph.png",
+      "png": "attacks/laser_telegraph.png",
       "size": [
-        512,
-        64
+        128,
+        16
       ],
       "anchor": [
         0.5,
@@ -1313,16 +1363,15 @@
         "blink",
         "stretch-x"
       ],
-      "description": "Предупреждение о лазере: пунктирная полоса там, где через такт ударит луч. Тянется по ширине."
+      "description": "Предупреждение о лазере: пунктир там, где через такт ударит луч."
     },
     {
       "id": "laser_active",
       "category": "attacks",
-      "svg": "attacks/laser_active.svg",
-      "png": "png/attacks/laser_active.png",
+      "png": "attacks/laser_active.png",
       "size": [
-        512,
-        64
+        128,
+        16
       ],
       "anchor": [
         0.5,
@@ -1332,8 +1381,8 @@
       "hitbox": [
         {
           "type": "rect",
-          "w": 512,
-          "h": 28,
+          "w": 128,
+          "h": 8,
           "x": 0,
           "y": 0
         }
@@ -1343,16 +1392,15 @@
         "flicker",
         "stretch-x"
       ],
-      "description": "Лазерный луч: белое ядро, огненные края, свечение. Тянется по ширине."
+      "description": "Лазерный луч. Тянется по ширине."
     },
     {
       "id": "laser_thick_telegraph",
       "category": "attacks",
-      "svg": "attacks/laser_thick_telegraph.svg",
-      "png": "png/attacks/laser_thick_telegraph.png",
+      "png": "attacks/laser_thick_telegraph.png",
       "size": [
-        512,
-        192
+        128,
+        48
       ],
       "anchor": [
         0.5,
@@ -1370,11 +1418,10 @@
     {
       "id": "laser_thick_active",
       "category": "attacks",
-      "svg": "attacks/laser_thick_active.svg",
-      "png": "png/attacks/laser_thick_active.png",
+      "png": "attacks/laser_thick_active.png",
       "size": [
-        512,
-        192
+        128,
+        48
       ],
       "anchor": [
         0.5,
@@ -1384,8 +1431,8 @@
       "hitbox": [
         {
           "type": "rect",
-          "w": 512,
-          "h": 104,
+          "w": 128,
+          "h": 30,
           "x": 0,
           "y": 0
         }
@@ -1395,16 +1442,15 @@
         "flicker",
         "stretch-x"
       ],
-      "description": "Толстый лазер на полэкрана."
+      "description": "Толстый лазер на треть экрана."
     },
     {
       "id": "laser_emitter",
       "category": "attacks",
-      "svg": "attacks/laser_emitter.svg",
-      "png": "png/attacks/laser_emitter.png",
+      "png": "attacks/laser_emitter.png",
       "size": [
-        96,
-        96
+        24,
+        24
       ],
       "anchor": [
         0.5,
@@ -1414,7 +1460,7 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 24,
+          "r": 6,
           "x": 0,
           "y": 0
         }
@@ -1422,16 +1468,15 @@
       "tags": [
         "spin"
       ],
-      "description": "Излучатель лазера: ставится в начало луча, крутится перед выстрелом."
+      "description": "Излучатель лазера: стоит в начале луча и крутится перед выстрелом."
     },
     {
       "id": "cross_laser_telegraph",
       "category": "attacks",
-      "svg": "attacks/cross_laser_telegraph.svg",
-      "png": "png/attacks/cross_laser_telegraph.png",
+      "png": "attacks/cross_laser_telegraph.png",
       "size": [
-        512,
-        512
+        128,
+        128
       ],
       "anchor": [
         0.5,
@@ -1448,11 +1493,10 @@
     {
       "id": "cross_laser_active",
       "category": "attacks",
-      "svg": "attacks/cross_laser_active.svg",
-      "png": "png/attacks/cross_laser_active.png",
+      "png": "attacks/cross_laser_active.png",
       "size": [
-        512,
-        512
+        128,
+        128
       ],
       "anchor": [
         0.5,
@@ -1462,15 +1506,15 @@
       "hitbox": [
         {
           "type": "rect",
-          "w": 512,
-          "h": 28,
+          "w": 128,
+          "h": 8,
           "x": 0,
           "y": 0
         },
         {
           "type": "rect",
-          "w": 28,
-          "h": 512,
+          "w": 8,
+          "h": 128,
           "x": 0,
           "y": 0
         }
@@ -1484,11 +1528,10 @@
     {
       "id": "pillar_telegraph",
       "category": "attacks",
-      "svg": "attacks/pillar_telegraph.svg",
-      "png": "png/attacks/pillar_telegraph.png",
+      "png": "attacks/pillar_telegraph.png",
       "size": [
-        128,
-        512
+        32,
+        128
       ],
       "anchor": [
         0.5,
@@ -1501,16 +1544,15 @@
         "blink",
         "stretch-y"
       ],
-      "description": "Предупреждение о падающей колонне."
+      "description": "Предупреждение о колонне."
     },
     {
       "id": "pillar_active",
       "category": "attacks",
-      "svg": "attacks/pillar_active.svg",
-      "png": "png/attacks/pillar_active.png",
+      "png": "attacks/pillar_active.png",
       "size": [
-        128,
-        512
+        32,
+        128
       ],
       "anchor": [
         0.5,
@@ -1520,8 +1562,8 @@
       "hitbox": [
         {
           "type": "rect",
-          "w": 96,
-          "h": 512,
+          "w": 22,
+          "h": 128,
           "x": 0,
           "y": 0
         }
@@ -1534,11 +1576,10 @@
     {
       "id": "wall_block",
       "category": "attacks",
-      "svg": "attacks/wall_block.svg",
-      "png": "png/attacks/wall_block.png",
+      "png": "attacks/wall_block.png",
       "size": [
-        128,
-        128
+        32,
+        32
       ],
       "anchor": [
         0.5,
@@ -1548,8 +1589,8 @@
       "hitbox": [
         {
           "type": "rect",
-          "w": 112,
-          "h": 112,
+          "w": 28,
+          "h": 28,
           "x": 0,
           "y": 0
         }
@@ -1562,11 +1603,10 @@
     {
       "id": "falling_block_telegraph",
       "category": "attacks",
-      "svg": "attacks/falling_block_telegraph.svg",
-      "png": "png/attacks/falling_block_telegraph.png",
+      "png": "attacks/falling_block_telegraph.png",
       "size": [
-        128,
-        128
+        32,
+        32
       ],
       "anchor": [
         0.5,
@@ -1583,11 +1623,10 @@
     {
       "id": "falling_block",
       "category": "attacks",
-      "svg": "attacks/falling_block.svg",
-      "png": "png/attacks/falling_block.png",
+      "png": "attacks/falling_block.png",
       "size": [
-        128,
-        128
+        32,
+        32
       ],
       "anchor": [
         0.5,
@@ -1597,8 +1636,8 @@
       "hitbox": [
         {
           "type": "rect",
-          "w": 108,
-          "h": 108,
+          "w": 28,
+          "h": 28,
           "x": 0,
           "y": 0
         }
@@ -1611,11 +1650,10 @@
     {
       "id": "spike_single",
       "category": "attacks",
-      "svg": "attacks/spike_single.svg",
-      "png": "png/attacks/spike_single.png",
+      "png": "attacks/spike_single.png",
       "size": [
-        64,
-        64
+        16,
+        16
       ],
       "anchor": [
         0.5,
@@ -1628,15 +1666,15 @@
           "points": [
             [
               0.0,
-              -28.0
+              -7.0
             ],
             [
-              28.0,
-              28.0
+              7.0,
+              7.0
             ],
             [
-              -28.0,
-              28.0
+              -7.0,
+              7.0
             ]
           ]
         }
@@ -1644,16 +1682,15 @@
       "tags": [
         "spike"
       ],
-      "description": "Одиночный шип остриём вверх."
+      "description": "Шип остриём вверх."
     },
     {
       "id": "spike_row",
       "category": "attacks",
-      "svg": "attacks/spike_row.svg",
-      "png": "png/attacks/spike_row.png",
+      "png": "attacks/spike_row.png",
       "size": [
-        512,
-        64
+        128,
+        16
       ],
       "anchor": [
         0.5,
@@ -1663,26 +1700,25 @@
       "hitbox": [
         {
           "type": "rect",
-          "w": 512,
-          "h": 58,
+          "w": 128,
+          "h": 13,
           "x": 0.0,
-          "y": 3.0
+          "y": 1.5
         }
       ],
       "tags": [
         "spike",
         "stretch-x"
       ],
-      "description": "Ряд шипов на основании: пол или потолок арены."
+      "description": "Ряд шипов: пол или потолок арены."
     },
     {
       "id": "spike_ball",
       "category": "attacks",
-      "svg": "attacks/spike_ball.svg",
-      "png": "png/attacks/spike_ball.png",
+      "png": "attacks/spike_ball.png",
       "size": [
-        128,
-        128
+        32,
+        32
       ],
       "anchor": [
         0.5,
@@ -1692,7 +1728,7 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 44,
+          "r": 10,
           "x": 0,
           "y": 0
         }
@@ -1705,11 +1741,10 @@
     {
       "id": "saw_blade",
       "category": "attacks",
-      "svg": "attacks/saw_blade.svg",
-      "png": "png/attacks/saw_blade.png",
+      "png": "attacks/saw_blade.png",
       "size": [
-        128,
-        128
+        32,
+        32
       ],
       "anchor": [
         0.5,
@@ -1719,7 +1754,7 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 56,
+          "r": 13,
           "x": 0,
           "y": 0
         }
@@ -1732,11 +1767,10 @@
     {
       "id": "shockwave_ring",
       "category": "attacks",
-      "svg": "attacks/shockwave_ring.svg",
-      "png": "png/attacks/shockwave_ring.png",
+      "png": "attacks/shockwave_ring.png",
       "size": [
-        256,
-        256
+        64,
+        64
       ],
       "anchor": [
         0.5,
@@ -1746,8 +1780,8 @@
       "hitbox": [
         {
           "type": "ring",
-          "r": 108,
-          "thickness": 12,
+          "r": 27.5,
+          "thickness": 4,
           "x": 0,
           "y": 0
         }
@@ -1760,11 +1794,10 @@
     {
       "id": "shockwave_thin",
       "category": "attacks",
-      "svg": "attacks/shockwave_thin.svg",
-      "png": "png/attacks/shockwave_thin.png",
+      "png": "attacks/shockwave_thin.png",
       "size": [
-        256,
-        256
+        64,
+        64
       ],
       "anchor": [
         0.5,
@@ -1774,8 +1807,8 @@
       "hitbox": [
         {
           "type": "ring",
-          "r": 118,
-          "thickness": 5,
+          "r": 29.5,
+          "thickness": 2,
           "x": 0,
           "y": 0
         }
@@ -1788,11 +1821,10 @@
     {
       "id": "ring_gap",
       "category": "attacks",
-      "svg": "attacks/ring_gap.svg",
-      "png": "png/attacks/ring_gap.png",
+      "png": "attacks/ring_gap.png",
       "size": [
-        256,
-        256
+        64,
+        64
       ],
       "anchor": [
         0.5,
@@ -1802,8 +1834,8 @@
       "hitbox": [
         {
           "type": "ring",
-          "r": 108,
-          "thickness": 16,
+          "r": 27,
+          "thickness": 5,
           "x": 0,
           "y": 0,
           "arc": [
@@ -1816,16 +1848,15 @@
         "spin",
         "expand"
       ],
-      "description": "Кольцо с проходом: игрок должен проскочить в щель. Вращается."
+      "description": "Кольцо с проходом: проскочи в щель. Вращается."
     },
     {
       "id": "pulse_telegraph",
       "category": "attacks",
-      "svg": "attacks/pulse_telegraph.svg",
-      "png": "png/attacks/pulse_telegraph.png",
+      "png": "attacks/pulse_telegraph.png",
       "size": [
-        256,
-        256
+        64,
+        64
       ],
       "anchor": [
         0.5,
@@ -1842,11 +1873,10 @@
     {
       "id": "pulse_active",
       "category": "attacks",
-      "svg": "attacks/pulse_active.svg",
-      "png": "png/attacks/pulse_active.png",
+      "png": "attacks/pulse_active.png",
       "size": [
-        256,
-        256
+        64,
+        64
       ],
       "anchor": [
         0.5,
@@ -1856,7 +1886,7 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 112,
+          "r": 28,
           "x": 0,
           "y": 0
         }
@@ -1864,16 +1894,15 @@
       "tags": [
         "pulse"
       ],
-      "description": "Круговой взрыв: заливка на месте предупреждения."
+      "description": "Круговой взрыв на месте предупреждения."
     },
     {
       "id": "bomb_core",
       "category": "attacks",
-      "svg": "attacks/bomb_core.svg",
-      "png": "png/attacks/bomb_core.png",
+      "png": "attacks/bomb_core.png",
       "size": [
-        96,
-        96
+        24,
+        24
       ],
       "anchor": [
         0.5,
@@ -1883,7 +1912,7 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 30,
+          "r": 7.5,
           "x": 0,
           "y": 0
         }
@@ -1896,11 +1925,10 @@
     {
       "id": "bomb_armed",
       "category": "attacks",
-      "svg": "attacks/bomb_armed.svg",
-      "png": "png/attacks/bomb_armed.png",
+      "png": "attacks/bomb_armed.png",
       "size": [
-        128,
-        128
+        32,
+        32
       ],
       "anchor": [
         0.5,
@@ -1910,7 +1938,7 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 30,
+          "r": 7.5,
           "x": 0,
           "y": 0
         }
@@ -1918,16 +1946,15 @@
       "tags": [
         "blink"
       ],
-      "description": "Взведённая бомба с пунктирным радиусом взрыва."
+      "description": "Взведённая бомба с пунктиром радиуса взрыва."
     },
     {
       "id": "explosion_burst",
       "category": "attacks",
-      "svg": "attacks/explosion_burst.svg",
-      "png": "png/attacks/explosion_burst.png",
+      "png": "attacks/explosion_burst.png",
       "size": [
-        256,
-        256
+        64,
+        64
       ],
       "anchor": [
         0.5,
@@ -1937,7 +1964,7 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 96,
+          "r": 24,
           "x": 0,
           "y": 0
         }
@@ -1950,11 +1977,10 @@
     {
       "id": "shrapnel_ring",
       "category": "attacks",
-      "svg": "attacks/shrapnel_ring.svg",
-      "png": "png/attacks/shrapnel_ring.png",
+      "png": "attacks/shrapnel_ring.png",
       "size": [
-        256,
-        256
+        64,
+        64
       ],
       "anchor": [
         0.5,
@@ -1964,75 +1990,75 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 12,
-          "x": 100.0,
+          "r": 3,
+          "x": 25.0,
           "y": 0.0
         },
         {
           "type": "circle",
-          "r": 12,
-          "x": 86.6,
-          "y": 50.0
+          "r": 3,
+          "x": 21.7,
+          "y": 12.5
         },
         {
           "type": "circle",
-          "r": 12,
-          "x": 50.0,
-          "y": 86.6
+          "r": 3,
+          "x": 12.5,
+          "y": 21.7
         },
         {
           "type": "circle",
-          "r": 12,
+          "r": 3,
           "x": 0.0,
-          "y": 100.0
+          "y": 25.0
         },
         {
           "type": "circle",
-          "r": 12,
-          "x": -50.0,
-          "y": 86.6
+          "r": 3,
+          "x": -12.5,
+          "y": 21.7
         },
         {
           "type": "circle",
-          "r": 12,
-          "x": -86.6,
-          "y": 50.0
+          "r": 3,
+          "x": -21.7,
+          "y": 12.5
         },
         {
           "type": "circle",
-          "r": 12,
-          "x": -100.0,
+          "r": 3,
+          "x": -25.0,
           "y": 0.0
         },
         {
           "type": "circle",
-          "r": 12,
-          "x": -86.6,
-          "y": -50.0
+          "r": 3,
+          "x": -21.7,
+          "y": -12.5
         },
         {
           "type": "circle",
-          "r": 12,
-          "x": -50.0,
-          "y": -86.6
+          "r": 3,
+          "x": -12.5,
+          "y": -21.7
         },
         {
           "type": "circle",
-          "r": 12,
+          "r": 3,
           "x": -0.0,
-          "y": -100.0
+          "y": -25.0
         },
         {
           "type": "circle",
-          "r": 12,
-          "x": 50.0,
-          "y": -86.6
+          "r": 3,
+          "x": 12.5,
+          "y": -21.7
         },
         {
           "type": "circle",
-          "r": 12,
-          "x": 86.6,
-          "y": -50.0
+          "r": 3,
+          "x": 21.7,
+          "y": -12.5
         }
       ],
       "tags": [
@@ -2044,11 +2070,10 @@
     {
       "id": "rotating_bar",
       "category": "attacks",
-      "svg": "attacks/rotating_bar.svg",
-      "png": "png/attacks/rotating_bar.png",
+      "png": "attacks/rotating_bar.png",
       "size": [
-        512,
-        64
+        128,
+        16
       ],
       "anchor": [
         0.5,
@@ -2058,8 +2083,8 @@
       "hitbox": [
         {
           "type": "rect",
-          "w": 496,
-          "h": 28,
+          "w": 124,
+          "h": 8,
           "x": 0,
           "y": 0
         }
@@ -2073,11 +2098,10 @@
     {
       "id": "spinner_cross",
       "category": "attacks",
-      "svg": "attacks/spinner_cross.svg",
-      "png": "png/attacks/spinner_cross.png",
+      "png": "attacks/spinner_cross.png",
       "size": [
-        256,
-        256
+        64,
+        64
       ],
       "anchor": [
         0.5,
@@ -2087,15 +2111,15 @@
       "hitbox": [
         {
           "type": "rect",
-          "w": 240,
-          "h": 32,
+          "w": 60,
+          "h": 8,
           "x": 0,
           "y": 0
         },
         {
           "type": "rect",
-          "w": 32,
-          "h": 240,
+          "w": 8,
+          "h": 60,
           "x": 0,
           "y": 0
         }
@@ -2108,11 +2132,10 @@
     {
       "id": "spinner_tri",
       "category": "attacks",
-      "svg": "attacks/spinner_tri.svg",
-      "png": "png/attacks/spinner_tri.png",
+      "png": "attacks/spinner_tri.png",
       "size": [
-        256,
-        256
+        64,
+        64
       ],
       "anchor": [
         0.5,
@@ -2122,25 +2145,25 @@
       "hitbox": [
         {
           "type": "rect",
-          "w": 118,
-          "h": 30,
-          "x": 59.0,
+          "w": 29,
+          "h": 8,
+          "x": 14.5,
           "y": 0.0
         },
         {
           "type": "rect",
-          "w": 118,
-          "h": 30,
-          "x": -29.5,
-          "y": 51.1,
+          "w": 29,
+          "h": 8,
+          "x": -7.2,
+          "y": 12.6,
           "angle": 120
         },
         {
           "type": "rect",
-          "w": 118,
-          "h": 30,
-          "x": -29.5,
-          "y": -51.1,
+          "w": 29,
+          "h": 8,
+          "x": -7.3,
+          "y": -12.6,
           "angle": 240
         }
       ],
@@ -2152,11 +2175,10 @@
     {
       "id": "homing_missile",
       "category": "attacks",
-      "svg": "attacks/homing_missile.svg",
-      "png": "png/attacks/homing_missile.png",
+      "png": "attacks/homing_missile.png",
       "size": [
-        96,
-        48
+        24,
+        12
       ],
       "anchor": [
         0.5,
@@ -2166,25 +2188,24 @@
       "hitbox": [
         {
           "type": "rect",
-          "w": 66,
-          "h": 24,
-          "x": 9.0,
+          "w": 15,
+          "h": 5,
+          "x": 3.0,
           "y": 0.0
         }
       ],
       "tags": [
         "directional"
       ],
-      "description": "Самонаводящаяся ракета с огненным хвостом."
+      "description": "Самонаводящаяся ракета."
     },
     {
       "id": "wave_band",
       "category": "attacks",
-      "svg": "attacks/wave_band.svg",
-      "png": "png/attacks/wave_band.png",
+      "png": "attacks/wave_band.png",
       "size": [
-        512,
-        128
+        128,
+        32
       ],
       "anchor": [
         0.5,
@@ -2194,74 +2215,74 @@
       "hitbox": [
         {
           "type": "polyline",
-          "thickness": 18,
+          "thickness": 5,
           "points": [
             [
-              -256.0,
-              0.0
-            ],
-            [
-              -224.0,
-              24.0
-            ],
-            [
-              -192.0,
-              34.0
-            ],
-            [
-              -160.0,
-              24.0
-            ],
-            [
-              -128.0,
-              0.0
-            ],
-            [
-              -96.0,
-              -24.0
-            ],
-            [
               -64.0,
-              -34.0
+              0.0
+            ],
+            [
+              -56.0,
+              5.7
+            ],
+            [
+              -48.0,
+              8.0
+            ],
+            [
+              -40.0,
+              5.7
             ],
             [
               -32.0,
-              -24.0
+              0.0
+            ],
+            [
+              -24.0,
+              -5.7
+            ],
+            [
+              -16.0,
+              -8.0
+            ],
+            [
+              -8.0,
+              -5.7
             ],
             [
               0.0,
               -0.0
             ],
             [
+              8.0,
+              5.7
+            ],
+            [
+              16.0,
+              8.0
+            ],
+            [
+              24.0,
+              5.7
+            ],
+            [
               32.0,
-              24.0
-            ],
-            [
-              64.0,
-              34.0
-            ],
-            [
-              96.0,
-              24.0
-            ],
-            [
-              128.0,
               0.0
             ],
             [
-              160.0,
-              -24.0
+              40.0,
+              -5.7
             ],
             [
-              192.0,
-              -34.0
+              48.0,
+              -8.0
             ],
             [
-              224.0,
-              -24.0
+              56.0,
+              -5.7
             ],
             [
-              256.0,
+              64.0,
               -0.0
             ]
           ]
@@ -2271,16 +2292,15 @@
         "beam",
         "stretch-x"
       ],
-      "description": "Синусоидальная волна-лента. Ползёт по экрану."
+      "description": "Волна-лента, ползёт по экрану."
     },
     {
       "id": "zigzag_beam",
       "category": "attacks",
-      "svg": "attacks/zigzag_beam.svg",
-      "png": "png/attacks/zigzag_beam.png",
+      "png": "attacks/zigzag_beam.png",
       "size": [
-        512,
-        96
+        128,
+        24
       ],
       "anchor": [
         0.5,
@@ -2290,75 +2310,75 @@
       "hitbox": [
         {
           "type": "polyline",
-          "thickness": 14,
+          "thickness": 3,
           "points": [
             [
-              -256.0,
-              -28.0
-            ],
-            [
-              -224.0,
-              28.0
-            ],
-            [
-              -192.0,
-              -28.0
-            ],
-            [
-              -160.0,
-              28.0
-            ],
-            [
-              -128.0,
-              -28.0
-            ],
-            [
-              -96.0,
-              28.0
-            ],
-            [
               -64.0,
-              -28.0
+              -7.0
+            ],
+            [
+              -56.0,
+              7.0
+            ],
+            [
+              -48.0,
+              -7.0
+            ],
+            [
+              -40.0,
+              7.0
             ],
             [
               -32.0,
-              28.0
+              -7.0
+            ],
+            [
+              -24.0,
+              7.0
+            ],
+            [
+              -16.0,
+              -7.0
+            ],
+            [
+              -8.0,
+              7.0
             ],
             [
               0.0,
-              -28.0
+              -7.0
+            ],
+            [
+              8.0,
+              7.0
+            ],
+            [
+              16.0,
+              -7.0
+            ],
+            [
+              24.0,
+              7.0
             ],
             [
               32.0,
-              28.0
+              -7.0
+            ],
+            [
+              40.0,
+              7.0
+            ],
+            [
+              48.0,
+              -7.0
+            ],
+            [
+              56.0,
+              7.0
             ],
             [
               64.0,
-              -28.0
-            ],
-            [
-              96.0,
-              28.0
-            ],
-            [
-              128.0,
-              -28.0
-            ],
-            [
-              160.0,
-              28.0
-            ],
-            [
-              192.0,
-              -28.0
-            ],
-            [
-              224.0,
-              28.0
-            ],
-            [
-              256.0,
-              -28.0
+              -7.0
             ]
           ]
         }
@@ -2368,16 +2388,15 @@
         "flicker",
         "stretch-x"
       ],
-      "description": "Зигзагообразный разряд-молния."
+      "description": "Зигзаг-молния."
     },
     {
       "id": "spiral_arms",
       "category": "attacks",
-      "svg": "attacks/spiral_arms.svg",
-      "png": "png/attacks/spiral_arms.png",
+      "png": "attacks/spiral_arms.png",
       "size": [
-        256,
-        256
+        64,
+        64
       ],
       "anchor": [
         0.5,
@@ -2387,183 +2406,147 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 3.0,
-          "x": 16.0,
+          "r": 1.2,
+          "x": 5.0,
           "y": 0.0
         },
         {
           "type": "circle",
-          "r": 3.7,
-          "x": 25.1,
-          "y": 10.3
+          "r": 1.4,
+          "x": 7.4,
+          "y": 4.0
         },
         {
           "type": "circle",
-          "r": 4.3,
-          "x": 27.3,
-          "y": 26.8
+          "r": 1.7,
+          "x": 6.4,
+          "y": 10.0
         },
         {
           "type": "circle",
-          "r": 5.0,
-          "x": 19.5,
-          "y": 45.3
+          "r": 1.9,
+          "x": 1.1,
+          "y": 15.2
         },
         {
           "type": "circle",
-          "r": 5.7,
-          "x": 1.2,
-          "y": 60.4
+          "r": 2.1,
+          "x": -7.7,
+          "y": 17.1
         },
         {
           "type": "circle",
-          "r": 6.3,
-          "x": -25.8,
-          "y": 66.8
+          "r": 2.3,
+          "x": -17.7,
+          "y": 13.4
         },
         {
           "type": "circle",
-          "r": 7.0,
-          "x": -56.7,
-          "y": 60.1
+          "r": 2.6,
+          "x": -25.3,
+          "y": 3.8
         },
         {
           "type": "circle",
-          "r": 7.7,
-          "x": -85.4,
-          "y": 38.8
+          "r": 2.8,
+          "x": -27.3,
+          "y": -9.9
         },
         {
           "type": "circle",
-          "r": 8.3,
-          "x": -104.8,
-          "y": 4.1
+          "r": 1.2,
+          "x": -2.5,
+          "y": 4.3
         },
         {
           "type": "circle",
-          "r": 9.0,
-          "x": -109.0,
-          "y": -39.7
+          "r": 1.4,
+          "x": -7.2,
+          "y": 4.4
         },
         {
           "type": "circle",
-          "r": 3.0,
-          "x": -8.0,
-          "y": 13.9
+          "r": 1.7,
+          "x": -11.8,
+          "y": 0.6
         },
         {
           "type": "circle",
-          "r": 3.7,
-          "x": -21.4,
-          "y": 16.6
+          "r": 1.9,
+          "x": -13.8,
+          "y": -6.6
         },
         {
           "type": "circle",
-          "r": 4.3,
-          "x": -36.8,
-          "y": 10.3
+          "r": 2.1,
+          "x": -10.9,
+          "y": -15.2
         },
         {
           "type": "circle",
-          "r": 5.0,
-          "x": -49.0,
-          "y": -5.7
+          "r": 2.3,
+          "x": -2.8,
+          "y": -22.0
         },
         {
           "type": "circle",
-          "r": 5.7,
-          "x": -52.9,
-          "y": -29.2
+          "r": 2.6,
+          "x": 9.3,
+          "y": -23.8
         },
         {
           "type": "circle",
-          "r": 6.3,
-          "x": -44.9,
-          "y": -55.7
+          "r": 2.8,
+          "x": 22.2,
+          "y": -18.6
         },
         {
           "type": "circle",
-          "r": 7.0,
-          "x": -23.7,
-          "y": -79.2
+          "r": 1.2,
+          "x": -2.5,
+          "y": -4.3
         },
         {
           "type": "circle",
-          "r": 7.7,
-          "x": 9.1,
-          "y": -93.3
+          "r": 1.4,
+          "x": -0.2,
+          "y": -8.4
         },
         {
           "type": "circle",
-          "r": 8.3,
-          "x": 48.9,
-          "y": -92.8
+          "r": 1.7,
+          "x": 5.4,
+          "y": -10.6
         },
         {
           "type": "circle",
-          "r": 9.0,
-          "x": 88.9,
-          "y": -74.6
+          "r": 1.9,
+          "x": 12.6,
+          "y": -8.6
         },
         {
           "type": "circle",
-          "r": 3.0,
-          "x": -8.0,
-          "y": -13.9
+          "r": 2.1,
+          "x": 18.6,
+          "y": -1.9
         },
         {
           "type": "circle",
-          "r": 3.7,
-          "x": -3.7,
-          "y": -26.9
+          "r": 2.3,
+          "x": 20.4,
+          "y": 8.6
         },
         {
           "type": "circle",
-          "r": 4.3,
-          "x": 9.5,
-          "y": -37.0
+          "r": 2.6,
+          "x": 15.9,
+          "y": 20.0
         },
         {
           "type": "circle",
-          "r": 5.0,
-          "x": 29.5,
-          "y": -39.6
-        },
-        {
-          "type": "circle",
-          "r": 5.7,
-          "x": 51.8,
-          "y": -31.2
-        },
-        {
-          "type": "circle",
-          "r": 6.3,
-          "x": 70.7,
-          "y": -11.1
-        },
-        {
-          "type": "circle",
-          "r": 7.0,
-          "x": 80.4,
-          "y": 19.1
-        },
-        {
-          "type": "circle",
-          "r": 7.7,
-          "x": 76.3,
-          "y": 54.5
-        },
-        {
-          "type": "circle",
-          "r": 8.3,
-          "x": 55.9,
-          "y": 88.7
-        },
-        {
-          "type": "circle",
-          "r": 9.0,
-          "x": 20.1,
-          "y": 114.2
+          "r": 2.8,
+          "x": 5.0,
+          "y": 28.6
         }
       ],
       "tags": [
@@ -2575,11 +2558,10 @@
     {
       "id": "bullet_ring",
       "category": "attacks",
-      "svg": "attacks/bullet_ring.svg",
-      "png": "png/attacks/bullet_ring.png",
+      "png": "attacks/bullet_ring.png",
       "size": [
-        256,
-        256
+        64,
+        64
       ],
       "anchor": [
         0.5,
@@ -2589,115 +2571,114 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 8,
-          "x": 100.0,
+          "r": 2,
+          "x": 25.0,
           "y": 0.0
         },
         {
           "type": "circle",
-          "r": 8,
-          "x": 92.4,
-          "y": 38.3
+          "r": 2,
+          "x": 23.1,
+          "y": 9.6
         },
         {
           "type": "circle",
-          "r": 8,
-          "x": 70.7,
-          "y": 70.7
+          "r": 2,
+          "x": 17.7,
+          "y": 17.7
         },
         {
           "type": "circle",
-          "r": 8,
-          "x": 38.3,
-          "y": 92.4
+          "r": 2,
+          "x": 9.6,
+          "y": 23.1
         },
         {
           "type": "circle",
-          "r": 8,
+          "r": 2,
           "x": 0.0,
-          "y": 100.0
+          "y": 25.0
         },
         {
           "type": "circle",
-          "r": 8,
-          "x": -38.3,
-          "y": 92.4
+          "r": 2,
+          "x": -9.6,
+          "y": 23.1
         },
         {
           "type": "circle",
-          "r": 8,
-          "x": -70.7,
-          "y": 70.7
+          "r": 2,
+          "x": -17.7,
+          "y": 17.7
         },
         {
           "type": "circle",
-          "r": 8,
-          "x": -92.4,
-          "y": 38.3
+          "r": 2,
+          "x": -23.1,
+          "y": 9.6
         },
         {
           "type": "circle",
-          "r": 8,
-          "x": -100.0,
+          "r": 2,
+          "x": -25.0,
           "y": 0.0
         },
         {
           "type": "circle",
-          "r": 8,
-          "x": -92.4,
-          "y": -38.3
+          "r": 2,
+          "x": -23.1,
+          "y": -9.6
         },
         {
           "type": "circle",
-          "r": 8,
-          "x": -70.7,
-          "y": -70.7
+          "r": 2,
+          "x": -17.7,
+          "y": -17.7
         },
         {
           "type": "circle",
-          "r": 8,
-          "x": -38.3,
-          "y": -92.4
+          "r": 2,
+          "x": -9.6,
+          "y": -23.1
         },
         {
           "type": "circle",
-          "r": 8,
+          "r": 2,
           "x": -0.0,
-          "y": -100.0
+          "y": -25.0
         },
         {
           "type": "circle",
-          "r": 8,
-          "x": 38.3,
-          "y": -92.4
+          "r": 2,
+          "x": 9.6,
+          "y": -23.1
         },
         {
           "type": "circle",
-          "r": 8,
-          "x": 70.7,
-          "y": -70.7
+          "r": 2,
+          "x": 17.7,
+          "y": -17.7
         },
         {
           "type": "circle",
-          "r": 8,
-          "x": 92.4,
-          "y": -38.3
+          "r": 2,
+          "x": 23.1,
+          "y": -9.6
         }
       ],
       "tags": [
         "expand",
         "pattern"
       ],
-      "description": "Кольцо из 16 пуль — классический залп во все стороны."
+      "description": "Кольцо из 16 пуль — залп во все стороны."
     },
     {
       "id": "bullet_fan",
       "category": "attacks",
-      "svg": "attacks/bullet_fan.svg",
-      "png": "png/attacks/bullet_fan.png",
+      "png": "attacks/bullet_fan.png",
       "size": [
-        256,
-        256
+        64,
+        64
       ],
       "anchor": [
         0.0938,
@@ -2707,75 +2688,75 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 8,
-          "x": 89.0,
-          "y": -64.7
+          "r": 2,
+          "x": 22.7,
+          "y": -16.5
         },
         {
           "type": "circle",
-          "r": 8,
-          "x": 104.6,
-          "y": -34.0
+          "r": 2,
+          "x": 26.6,
+          "y": -8.7
         },
         {
           "type": "circle",
-          "r": 8,
-          "x": 110.0,
+          "r": 2,
+          "x": 28.0,
           "y": 0.0
         },
         {
           "type": "circle",
-          "r": 8,
-          "x": 104.6,
-          "y": 34.0
+          "r": 2,
+          "x": 26.6,
+          "y": 8.7
         },
         {
           "type": "circle",
-          "r": 8,
-          "x": 89.0,
-          "y": 64.7
+          "r": 2,
+          "x": 22.7,
+          "y": 16.5
         },
         {
           "type": "circle",
-          "r": 8,
-          "x": 153.7,
-          "y": -111.7
+          "r": 2,
+          "x": 38.8,
+          "y": -28.2
         },
         {
           "type": "circle",
-          "r": 8,
-          "x": 173.6,
-          "y": -77.3
+          "r": 2,
+          "x": 43.9,
+          "y": -19.5
         },
         {
           "type": "circle",
-          "r": 8,
-          "x": 185.8,
-          "y": -39.5
+          "r": 2,
+          "x": 47.0,
+          "y": -10.0
         },
         {
           "type": "circle",
-          "r": 8,
-          "x": 190.0,
+          "r": 2,
+          "x": 48.0,
           "y": 0.0
         },
         {
           "type": "circle",
-          "r": 8,
-          "x": 185.8,
-          "y": 39.5
+          "r": 2,
+          "x": 47.0,
+          "y": 10.0
         },
         {
           "type": "circle",
-          "r": 8,
-          "x": 173.6,
-          "y": 77.3
+          "r": 2,
+          "x": 43.9,
+          "y": 19.5
         },
         {
           "type": "circle",
-          "r": 8,
-          "x": 153.7,
-          "y": 111.7
+          "r": 2,
+          "x": 38.8,
+          "y": 28.2
         }
       ],
       "tags": [
@@ -2786,11 +2767,10 @@
     {
       "id": "cone_telegraph",
       "category": "attacks",
-      "svg": "attacks/cone_telegraph.svg",
-      "png": "png/attacks/cone_telegraph.png",
+      "png": "attacks/cone_telegraph.png",
       "size": [
-        512,
-        512
+        128,
+        128
       ],
       "anchor": [
         0,
@@ -2802,16 +2782,15 @@
         "telegraph",
         "blink"
       ],
-      "description": "Предупреждение о конусном ударе 60°. Привязка — вершина слева."
+      "description": "Предупреждение о конусе 60°. Привязка — вершина слева."
     },
     {
       "id": "cone_active",
       "category": "attacks",
-      "svg": "attacks/cone_active.svg",
-      "png": "png/attacks/cone_active.png",
+      "png": "attacks/cone_active.png",
       "size": [
-        512,
-        512
+        128,
+        128
       ],
       "anchor": [
         0,
@@ -2821,7 +2800,7 @@
       "hitbox": [
         {
           "type": "sector",
-          "r": 500,
+          "r": 125,
           "arc": [
             -30,
             30
@@ -2839,11 +2818,10 @@
     {
       "id": "grid_cell_telegraph",
       "category": "attacks",
-      "svg": "attacks/grid_cell_telegraph.svg",
-      "png": "png/attacks/grid_cell_telegraph.png",
+      "png": "attacks/grid_cell_telegraph.png",
       "size": [
-        64,
-        64
+        16,
+        16
       ],
       "anchor": [
         0.5,
@@ -2860,11 +2838,10 @@
     {
       "id": "grid_cell_active",
       "category": "attacks",
-      "svg": "attacks/grid_cell_active.svg",
-      "png": "png/attacks/grid_cell_active.png",
+      "png": "attacks/grid_cell_active.png",
       "size": [
-        64,
-        64
+        16,
+        16
       ],
       "anchor": [
         0.5,
@@ -2874,8 +2851,8 @@
       "hitbox": [
         {
           "type": "rect",
-          "w": 60,
-          "h": 60,
+          "w": 16,
+          "h": 16,
           "x": 0,
           "y": 0
         }
@@ -2883,16 +2860,15 @@
       "tags": [
         "pulse"
       ],
-      "description": "Клетка пола, которая бьёт."
+      "description": "Клетка пола, которая бьёт. Ставится вплотную к соседним."
     },
     {
       "id": "beat_square",
       "category": "attacks",
-      "svg": "attacks/beat_square.svg",
-      "png": "png/attacks/beat_square.png",
+      "png": "attacks/beat_square.png",
       "size": [
-        128,
-        128
+        32,
+        32
       ],
       "anchor": [
         0.5,
@@ -2902,8 +2878,8 @@
       "hitbox": [
         {
           "type": "rect",
-          "w": 114,
-          "h": 114,
+          "w": 28,
+          "h": 28,
           "x": 0,
           "y": 0
         }
@@ -2916,11 +2892,10 @@
     {
       "id": "crusher",
       "category": "attacks",
-      "svg": "attacks/crusher.svg",
-      "png": "png/attacks/crusher.png",
+      "png": "attacks/crusher.png",
       "size": [
-        256,
-        128
+        64,
+        32
       ],
       "anchor": [
         0.5,
@@ -2930,10 +2905,10 @@
       "hitbox": [
         {
           "type": "rect",
-          "w": 248,
-          "h": 120,
-          "x": 0.0,
-          "y": 0.0
+          "w": 62,
+          "h": 30,
+          "x": 0,
+          "y": 0
         }
       ],
       "tags": [
@@ -2944,11 +2919,10 @@
     {
       "id": "shuriken",
       "category": "attacks",
-      "svg": "attacks/shuriken.svg",
-      "png": "png/attacks/shuriken.png",
+      "png": "attacks/shuriken.png",
       "size": [
-        96,
-        96
+        24,
+        24
       ],
       "anchor": [
         0.5,
@@ -2958,7 +2932,7 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 30,
+          "r": 7,
           "x": 0,
           "y": 0
         }
@@ -2971,11 +2945,10 @@
     {
       "id": "orbit_shards",
       "category": "attacks",
-      "svg": "attacks/orbit_shards.svg",
-      "png": "png/attacks/orbit_shards.png",
+      "png": "attacks/orbit_shards.png",
       "size": [
-        256,
-        256
+        64,
+        64
       ],
       "anchor": [
         0.5,
@@ -2985,67 +2958,66 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 10,
-          "x": 96.0,
+          "r": 2.5,
+          "x": 24.0,
           "y": 0.0
         },
         {
           "type": "circle",
-          "r": 10,
-          "x": 67.9,
-          "y": 67.9
+          "r": 2.5,
+          "x": 17.0,
+          "y": 17.0
         },
         {
           "type": "circle",
-          "r": 10,
+          "r": 2.5,
           "x": 0.0,
-          "y": 96.0
+          "y": 24.0
         },
         {
           "type": "circle",
-          "r": 10,
-          "x": -67.9,
-          "y": 67.9
+          "r": 2.5,
+          "x": -17.0,
+          "y": 17.0
         },
         {
           "type": "circle",
-          "r": 10,
-          "x": -96.0,
+          "r": 2.5,
+          "x": -24.0,
           "y": 0.0
         },
         {
           "type": "circle",
-          "r": 10,
-          "x": -67.9,
-          "y": -67.9
+          "r": 2.5,
+          "x": -17.0,
+          "y": -17.0
         },
         {
           "type": "circle",
-          "r": 10,
+          "r": 2.5,
           "x": -0.0,
-          "y": -96.0
+          "y": -24.0
         },
         {
           "type": "circle",
-          "r": 10,
-          "x": 67.9,
-          "y": -67.9
+          "r": 2.5,
+          "x": 17.0,
+          "y": -17.0
         }
       ],
       "tags": [
         "spin",
         "pattern"
       ],
-      "description": "Восемь осколков по орбите: вращаются вокруг босса или игрока."
+      "description": "Восемь осколков на орбите вокруг босса или игрока."
     },
     {
       "id": "warning_sign",
       "category": "attacks",
-      "svg": "attacks/warning_sign.svg",
-      "png": "png/attacks/warning_sign.png",
+      "png": "attacks/warning_sign.png",
       "size": [
-        128,
-        128
+        32,
+        32
       ],
       "anchor": [
         0.5,
@@ -3062,11 +3034,10 @@
     {
       "id": "warning_arrow",
       "category": "attacks",
-      "svg": "attacks/warning_arrow.svg",
-      "png": "png/attacks/warning_arrow.png",
+      "png": "attacks/warning_arrow.png",
       "size": [
-        128,
-        128
+        32,
+        32
       ],
       "anchor": [
         0.5,
@@ -3079,13 +3050,392 @@
         "blink",
         "directional"
       ],
-      "description": "Стрелка с краю экрана: оттуда прилетит атака."
+      "description": "Стрелка у края экрана: оттуда прилетит атака."
     },
     {
       "id": "snake_head",
       "category": "attacks",
-      "svg": "attacks/snake_head.svg",
-      "png": "png/attacks/snake_head.png",
+      "png": "attacks/snake_head.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 6,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "directional"
+      ],
+      "description": "Голова змейки: за ней тянется цепочка сегментов."
+    },
+    {
+      "id": "snake_segment",
+      "category": "attacks",
+      "png": "attacks/snake_segment.png",
+      "size": [
+        12,
+        12
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 4.5,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "chain"
+      ],
+      "description": "Сегмент тела змейки."
+    },
+    {
+      "id": "snake_tail",
+      "category": "attacks",
+      "png": "attacks/snake_tail.png",
+      "size": [
+        12,
+        12
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 3,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "chain"
+      ],
+      "description": "Хвост змейки (смотрит назад, влево)."
+    },
+    {
+      "id": "car",
+      "category": "attacks",
+      "png": "attacks/car.png",
+      "size": [
+        48,
+        20
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 44,
+          "h": 12,
+          "x": 0.0,
+          "y": 1.0
+        }
+      ],
+      "tags": [
+        "directional"
+      ],
+      "description": "Машина на дороге: проносится через экран в тумане. Едет вправо."
+    },
+    {
+      "id": "headlights_telegraph",
+      "category": "attacks",
+      "png": "attacks/headlights_telegraph.png",
+      "size": [
+        128,
+        48
+      ],
+      "anchor": [
+        0,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "telegraph",
+        "blink"
+      ],
+      "description": "Предупреждение: сейчас из тумана ударят фары. Привязка — слева."
+    },
+    {
+      "id": "headlights_active",
+      "category": "attacks",
+      "png": "attacks/headlights_active.png",
+      "size": [
+        128,
+        48
+      ],
+      "anchor": [
+        0,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "sector",
+          "r": 128,
+          "arc": [
+            -6,
+            12
+          ],
+          "x": 0,
+          "y": -8.0
+        },
+        {
+          "type": "sector",
+          "r": 128,
+          "arc": [
+            -12,
+            6
+          ],
+          "x": 0,
+          "y": 8.0
+        }
+      ],
+      "tags": [
+        "beam",
+        "flicker"
+      ],
+      "description": "Слепящий свет фар: два луча из тумана. Привязка — слева."
+    },
+    {
+      "id": "falling_lamp",
+      "category": "attacks",
+      "png": "attacks/falling_lamp.png",
+      "size": [
+        32,
+        8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 30,
+          "h": 6,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "block"
+      ],
+      "description": "Сорвавшаяся лампа дневного света: падает с потолка коридора."
+    },
+    {
+      "id": "locker_slam",
+      "category": "attacks",
+      "png": "attacks/locker_slam.png",
+      "size": [
+        16,
+        40
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 14,
+          "h": 38,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "block"
+      ],
+      "description": "Дверца шкафчика, которая захлопывается на игроке."
+    },
+    {
+      "id": "road_crack_telegraph",
+      "category": "attacks",
+      "png": "attacks/road_crack_telegraph.png",
+      "size": [
+        64,
+        16
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "telegraph",
+        "blink",
+        "stretch-x"
+      ],
+      "description": "Трещина в асфальте перед прорывом."
+    },
+    {
+      "id": "road_crack_active",
+      "category": "attacks",
+      "png": "attacks/road_crack_active.png",
+      "size": [
+        64,
+        16
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "polyline",
+          "thickness": 3,
+          "points": [
+            [
+              -32.0,
+              0.0
+            ],
+            [
+              -27.0,
+              0.8
+            ],
+            [
+              -22.0,
+              -1.2
+            ],
+            [
+              -15.0,
+              1.1
+            ],
+            [
+              -11.0,
+              1.0
+            ],
+            [
+              -4.0,
+              -2.2
+            ],
+            [
+              1.0,
+              -2.8
+            ],
+            [
+              8.0,
+              0.4
+            ],
+            [
+              15.0,
+              -0.9
+            ],
+            [
+              20.0,
+              -2.4
+            ],
+            [
+              25.0,
+              3.3
+            ],
+            [
+              32.0,
+              2.2
+            ]
+          ]
+        }
+      ],
+      "tags": [
+        "beam",
+        "flicker",
+        "stretch-x"
+      ],
+      "description": "Трещина раскрылась: из неё бьёт огонь."
+    },
+    {
+      "id": "sign_no_entry",
+      "category": "attacks",
+      "png": "attacks/sign_no_entry.png",
+      "size": [
+        24,
+        24
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 10,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "spin"
+      ],
+      "description": "Сорванный знак «въезд запрещён»: крутится и летит."
+    },
+    {
+      "id": "traffic_cone",
+      "category": "attacks",
+      "png": "attacks/traffic_cone.png",
+      "size": [
+        12,
+        16
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "poly",
+          "points": [
+            [
+              0.0,
+              -7.0
+            ],
+            [
+              5.0,
+              7.0
+            ],
+            [
+              -5.0,
+              7.0
+            ]
+          ]
+        }
+      ],
+      "tags": [
+        "block"
+      ],
+      "description": "Дорожный конус-препятствие."
+    },
+    {
+      "id": "boss_core_hex",
+      "category": "bosses",
+      "png": "bosses/boss_core_hex.png",
       "size": [
         64,
         64
@@ -3104,87 +3454,6 @@
         }
       ],
       "tags": [
-        "directional"
-      ],
-      "description": "Голова змейки: за ней тянется цепочка сегментов."
-    },
-    {
-      "id": "snake_segment",
-      "category": "attacks",
-      "svg": "attacks/snake_segment.svg",
-      "png": "png/attacks/snake_segment.png",
-      "size": [
-        48,
-        48
-      ],
-      "anchor": [
-        0.5,
-        0.5
-      ],
-      "harmful": true,
-      "hitbox": [
-        {
-          "type": "circle",
-          "r": 18,
-          "x": 0,
-          "y": 0
-        }
-      ],
-      "tags": [
-        "chain"
-      ],
-      "description": "Сегмент тела змейки."
-    },
-    {
-      "id": "snake_tail",
-      "category": "attacks",
-      "svg": "attacks/snake_tail.svg",
-      "png": "png/attacks/snake_tail.png",
-      "size": [
-        48,
-        48
-      ],
-      "anchor": [
-        0.5,
-        0.5
-      ],
-      "harmful": true,
-      "hitbox": [
-        {
-          "type": "circle",
-          "r": 12,
-          "x": 0,
-          "y": 0
-        }
-      ],
-      "tags": [
-        "chain"
-      ],
-      "description": "Хвост змейки (смотрит назад, влево)."
-    },
-    {
-      "id": "boss_core_hex",
-      "category": "bosses",
-      "svg": "bosses/boss_core_hex.svg",
-      "png": "png/bosses/boss_core_hex.png",
-      "size": [
-        256,
-        256
-      ],
-      "anchor": [
-        0.5,
-        0.5
-      ],
-      "harmful": true,
-      "hitbox": [
-        {
-          "type": "circle",
-          "r": 96,
-          "x": 0,
-          "y": 0
-        }
-      ],
-      "tags": [
         "pulse",
         "spin"
       ],
@@ -3193,11 +3462,10 @@
     {
       "id": "boss_core_rings",
       "category": "bosses",
-      "svg": "bosses/boss_core_rings.svg",
-      "png": "png/bosses/boss_core_rings.png",
+      "png": "bosses/boss_core_rings.png",
       "size": [
-        256,
-        256
+        64,
+        64
       ],
       "anchor": [
         0.5,
@@ -3207,14 +3475,14 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 52,
+          "r": 13,
           "x": 0,
           "y": 0
         },
         {
           "type": "ring",
-          "r": 110,
-          "thickness": 16,
+          "r": 27,
+          "thickness": 4,
           "x": 0,
           "y": 0
         }
@@ -3222,16 +3490,15 @@
       "tags": [
         "spin"
       ],
-      "description": "Ядро в кольцах с разрывами. Кольца можно вращать в разные стороны."
+      "description": "Ядро в кольцах с разрывами. Кольца вращай в разные стороны."
     },
     {
       "id": "boss_shell_arc",
       "category": "bosses",
-      "svg": "bosses/boss_shell_arc.svg",
-      "png": "png/bosses/boss_shell_arc.png",
+      "png": "bosses/boss_shell_arc.png",
       "size": [
-        256,
-        256
+        64,
+        64
       ],
       "anchor": [
         0.5,
@@ -3241,8 +3508,8 @@
       "hitbox": [
         {
           "type": "ring",
-          "r": 106,
-          "thickness": 32,
+          "r": 26.5,
+          "thickness": 8,
           "x": 0,
           "y": 0,
           "arc": [
@@ -3254,16 +3521,15 @@
       "tags": [
         "spin"
       ],
-      "description": "Сегмент брони (90°). Четыре копии с поворотом образуют оболочку вокруг ядра."
+      "description": "Сегмент брони (90°): четыре копии с поворотом — оболочка вокруг ядра."
     },
     {
       "id": "boss_crown",
       "category": "bosses",
-      "svg": "bosses/boss_crown.svg",
-      "png": "png/bosses/boss_crown.png",
+      "png": "bosses/boss_crown.png",
       "size": [
-        256,
-        128
+        64,
+        32
       ],
       "anchor": [
         0.5,
@@ -3273,10 +3539,10 @@
       "hitbox": [
         {
           "type": "rect",
-          "w": 224,
-          "h": 108,
+          "w": 56,
+          "h": 27,
           "x": 0.0,
-          "y": -6.0
+          "y": -1.0
         }
       ],
       "tags": [
@@ -3287,11 +3553,10 @@
     {
       "id": "boss_arm",
       "category": "bosses",
-      "svg": "bosses/boss_arm.svg",
-      "png": "png/bosses/boss_arm.png",
+      "png": "bosses/boss_arm.png",
       "size": [
-        384,
-        64
+        96,
+        16
       ],
       "anchor": [
         0.0625,
@@ -3304,23 +3569,23 @@
           "points": [
             [
               0.0,
-              -22.0
+              -5.0
             ],
             [
-              276.0,
-              -10.0
+              69.0,
+              -2.0
             ],
             [
-              356.0,
+              89.0,
               0.0
             ],
             [
-              276.0,
-              10.0
+              69.0,
+              2.0
             ],
             [
               0.0,
-              22.0
+              5.0
             ]
           ]
         }
@@ -3328,165 +3593,12 @@
       "tags": [
         "spin"
       ],
-      "description": "Рука-клинок босса. Точка привязки — сустав слева, вокруг него махать."
+      "description": "Рука-клинок босса. Привязка — сустав слева."
     },
     {
       "id": "boss_lunar",
       "category": "bosses",
-      "svg": "bosses/boss_lunar.svg",
-      "png": "png/bosses/boss_lunar.png",
-      "size": [
-        256,
-        256
-      ],
-      "anchor": [
-        0.5,
-        0.5
-      ],
-      "harmful": true,
-      "hitbox": [
-        {
-          "type": "poly",
-          "points": [
-            [
-              -0.0,
-              -100.0
-            ],
-            [
-              -25.9,
-              -96.6
-            ],
-            [
-              -50.0,
-              -86.6
-            ],
-            [
-              -70.7,
-              -70.7
-            ],
-            [
-              -86.6,
-              -50.0
-            ],
-            [
-              -96.6,
-              -25.9
-            ],
-            [
-              -100.0,
-              0.0
-            ],
-            [
-              -96.6,
-              25.9
-            ],
-            [
-              -86.6,
-              50.0
-            ],
-            [
-              -70.7,
-              70.7
-            ],
-            [
-              -50.0,
-              86.6
-            ],
-            [
-              -25.9,
-              96.6
-            ],
-            [
-              0.0,
-              100.0
-            ],
-            [
-              -24.9,
-              83.3
-            ],
-            [
-              -33.5,
-              66.7
-            ],
-            [
-              -39.0,
-              50.0
-            ],
-            [
-              -42.4,
-              33.3
-            ],
-            [
-              -44.4,
-              16.7
-            ],
-            [
-              -45.0,
-              0.0
-            ],
-            [
-              -44.4,
-              -16.7
-            ],
-            [
-              -42.4,
-              -33.3
-            ],
-            [
-              -39.0,
-              -50.0
-            ],
-            [
-              -33.5,
-              -66.7
-            ],
-            [
-              -24.9,
-              -83.3
-            ]
-          ]
-        },
-        {
-          "type": "circle",
-          "r": 7,
-          "x": 58.0,
-          "y": -100.5
-        },
-        {
-          "type": "circle",
-          "r": 7,
-          "x": 100.5,
-          "y": -58.0
-        },
-        {
-          "type": "circle",
-          "r": 7,
-          "x": 116.0,
-          "y": 0.0
-        },
-        {
-          "type": "circle",
-          "r": 7,
-          "x": 100.5,
-          "y": 58.0
-        },
-        {
-          "type": "circle",
-          "r": 7,
-          "x": 58.0,
-          "y": 100.5
-        }
-      ],
-      "tags": [
-        "pulse"
-      ],
-      "description": "Лунный босс: огромный огненный серп со свитой из пуль."
-    },
-    {
-      "id": "boss_minion_diamond",
-      "category": "bosses",
-      "svg": "bosses/boss_minion_diamond.svg",
-      "png": "png/bosses/boss_minion_diamond.png",
+      "png": "bosses/boss_lunar.png",
       "size": [
         64,
         64
@@ -3499,7 +3611,63 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 22,
+          "r": 11,
+          "x": -16.0,
+          "y": 0.0
+        },
+        {
+          "type": "circle",
+          "r": 2,
+          "x": 14.5,
+          "y": -25.1
+        },
+        {
+          "type": "circle",
+          "r": 2,
+          "x": 25.1,
+          "y": -14.5
+        },
+        {
+          "type": "circle",
+          "r": 2,
+          "x": 29.0,
+          "y": 0.0
+        },
+        {
+          "type": "circle",
+          "r": 2,
+          "x": 25.1,
+          "y": 14.5
+        },
+        {
+          "type": "circle",
+          "r": 2,
+          "x": 14.5,
+          "y": 25.1
+        }
+      ],
+      "tags": [
+        "pulse"
+      ],
+      "description": "Лунный босс: огромный огненный серп со свитой из пуль."
+    },
+    {
+      "id": "boss_minion_diamond",
+      "category": "bosses",
+      "png": "bosses/boss_minion_diamond.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 6,
           "x": 0,
           "y": 0
         }
@@ -3512,11 +3680,10 @@
     {
       "id": "boss_minion_tri",
       "category": "bosses",
-      "svg": "bosses/boss_minion_tri.svg",
-      "png": "png/bosses/boss_minion_tri.png",
+      "png": "bosses/boss_minion_tri.png",
       "size": [
-        64,
-        64
+        16,
+        16
       ],
       "anchor": [
         0.5,
@@ -3526,7 +3693,7 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 20,
+          "r": 5,
           "x": 0,
           "y": 0
         }
@@ -3539,11 +3706,10 @@
     {
       "id": "boss_minion_square",
       "category": "bosses",
-      "svg": "bosses/boss_minion_square.svg",
-      "png": "png/bosses/boss_minion_square.png",
+      "png": "bosses/boss_minion_square.png",
       "size": [
-        64,
-        64
+        16,
+        16
       ],
       "anchor": [
         0.5,
@@ -3553,8 +3719,8 @@
       "hitbox": [
         {
           "type": "rect",
-          "w": 44,
-          "h": 44,
+          "w": 12,
+          "h": 12,
           "x": 0,
           "y": 0
         }
@@ -3565,13 +3731,119 @@
       "description": "Приспешник-квадрат с крестом."
     },
     {
-      "id": "player_square",
-      "category": "player",
-      "svg": "player/player_square.svg",
-      "png": "png/player/player_square.png",
+      "id": "shadow_walker",
+      "category": "bosses",
+      "png": "bosses/shadow_walker.png",
+      "size": [
+        16,
+        32
+      ],
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 10,
+          "h": 28,
+          "x": 0.0,
+          "y": -15.0
+        }
+      ],
+      "tags": [
+        "chase"
+      ],
+      "description": "Тень-преследователь: идёт за игроком, глаза светятся красным."
+    },
+    {
+      "id": "boss_shadow",
+      "category": "bosses",
+      "png": "bosses/boss_shadow.png",
       "size": [
         48,
-        48
+        64
+      ],
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 36,
+          "h": 52,
+          "x": 0.0,
+          "y": -34.0
+        }
+      ],
+      "tags": [
+        "pulse"
+      ],
+      "description": "Большая тень: босс тумана с горящими глазами и рваным низом."
+    },
+    {
+      "id": "boss_streetlight",
+      "category": "bosses",
+      "png": "bosses/boss_streetlight.png",
+      "size": [
+        32,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 9,
+          "x": 0.0,
+          "y": -84.0
+        }
+      ],
+      "tags": [
+        "pulse"
+      ],
+      "description": "Фонарь-босс: голова горит красным глазом и стреляет светом."
+    },
+    {
+      "id": "boss_exit_sign",
+      "category": "bosses",
+      "png": "bosses/boss_exit_sign.png",
+      "size": [
+        64,
+        32
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 58,
+          "h": 26,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "flicker"
+      ],
+      "description": "Табличка «выход», сошедшая с ума: убегает и стреляет стрелками."
+    },
+    {
+      "id": "player_wisp",
+      "category": "player",
+      "png": "player/player_wisp.png",
+      "size": [
+        12,
+        12
       ],
       "anchor": [
         0.5,
@@ -3581,7 +3853,61 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 10,
+          "r": 3,
+          "x": 0.0,
+          "y": 1.0
+        }
+      ],
+      "tags": [
+        "player",
+        "flicker"
+      ],
+      "description": "Игрок-огонёк: маленький свет, который ищет дорогу домой. Основной вариант."
+    },
+    {
+      "id": "player_lantern",
+      "category": "player",
+      "png": "player/player_lantern.png",
+      "size": [
+        12,
+        14
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 3.5,
+          "x": 0.0,
+          "y": 1.0
+        }
+      ],
+      "tags": [
+        "player",
+        "flicker"
+      ],
+      "description": "Игрок-фонарик: другой вариант главного героя."
+    },
+    {
+      "id": "player_square",
+      "category": "player",
+      "png": "player/player_square.png",
+      "size": [
+        12,
+        12
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 3,
           "x": 0,
           "y": 0
         }
@@ -3594,11 +3920,10 @@
     {
       "id": "player_circle",
       "category": "player",
-      "svg": "player/player_circle.svg",
-      "png": "png/player/player_circle.png",
+      "png": "player/player_circle.png",
       "size": [
-        48,
-        48
+        12,
+        12
       ],
       "anchor": [
         0.5,
@@ -3608,7 +3933,7 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 10,
+          "r": 3,
           "x": 0,
           "y": 0
         }
@@ -3621,11 +3946,10 @@
     {
       "id": "player_triangle",
       "category": "player",
-      "svg": "player/player_triangle.svg",
-      "png": "png/player/player_triangle.png",
+      "png": "player/player_triangle.png",
       "size": [
-        48,
-        48
+        12,
+        12
       ],
       "anchor": [
         0.5,
@@ -3635,7 +3959,7 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 10,
+          "r": 3,
           "x": 0,
           "y": 0
         }
@@ -3649,11 +3973,10 @@
     {
       "id": "player_diamond",
       "category": "player",
-      "svg": "player/player_diamond.svg",
-      "png": "png/player/player_diamond.png",
+      "png": "player/player_diamond.png",
       "size": [
-        48,
-        48
+        12,
+        12
       ],
       "anchor": [
         0.5,
@@ -3663,7 +3986,7 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 10,
+          "r": 3,
           "x": 0,
           "y": 0
         }
@@ -3676,11 +3999,10 @@
     {
       "id": "player_hex",
       "category": "player",
-      "svg": "player/player_hex.svg",
-      "png": "png/player/player_hex.png",
+      "png": "player/player_hex.png",
       "size": [
-        48,
-        48
+        12,
+        12
       ],
       "anchor": [
         0.5,
@@ -3690,7 +4012,7 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 10,
+          "r": 3,
           "x": 0,
           "y": 0
         }
@@ -3701,13 +4023,12 @@
       "description": "Игрок-шестиугольник."
     },
     {
-      "id": "player_diamond_violet",
+      "id": "player_wisp_violet",
       "category": "player",
-      "svg": "player/player_diamond_violet.svg",
-      "png": "png/player/player_diamond_violet.png",
+      "png": "player/player_wisp_violet.png",
       "size": [
-        48,
-        48
+        12,
+        12
       ],
       "anchor": [
         0.5,
@@ -3717,24 +4038,24 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 10,
-          "x": 0,
-          "y": 0
+          "r": 3,
+          "x": 0.0,
+          "y": 1.0
         }
       ],
       "tags": [
-        "player"
+        "player",
+        "flicker"
       ],
-      "description": "Игрок-ромб, фиолетовый — для кооператива."
+      "description": "Огонёк для кооператива: фиолетовый."
     },
     {
-      "id": "player_diamond_yellow",
+      "id": "player_wisp_blue",
       "category": "player",
-      "svg": "player/player_diamond_yellow.svg",
-      "png": "png/player/player_diamond_yellow.png",
+      "png": "player/player_wisp_blue.png",
       "size": [
-        48,
-        48
+        12,
+        12
       ],
       "anchor": [
         0.5,
@@ -3744,24 +4065,24 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 10,
-          "x": 0,
-          "y": 0
+          "r": 3,
+          "x": 0.0,
+          "y": 1.0
         }
       ],
       "tags": [
-        "player"
+        "player",
+        "flicker"
       ],
-      "description": "Игрок-ромб, жёлтый — для кооператива."
+      "description": "Огонёк для кооператива: синий."
     },
     {
-      "id": "player_diamond_blue",
+      "id": "player_wisp_mint",
       "category": "player",
-      "svg": "player/player_diamond_blue.svg",
-      "png": "png/player/player_diamond_blue.png",
+      "png": "player/player_wisp_mint.png",
       "size": [
-        48,
-        48
+        12,
+        12
       ],
       "anchor": [
         0.5,
@@ -3771,24 +4092,24 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 10,
-          "x": 0,
-          "y": 0
+          "r": 3,
+          "x": 0.0,
+          "y": 1.0
         }
       ],
       "tags": [
-        "player"
+        "player",
+        "flicker"
       ],
-      "description": "Игрок-ромб, синий — для кооператива."
+      "description": "Огонёк для кооператива: мятный."
     },
     {
       "id": "player_hurt",
       "category": "player",
-      "svg": "player/player_hurt.svg",
-      "png": "png/player/player_hurt.png",
+      "png": "player/player_hurt.png",
       "size": [
-        48,
-        48
+        12,
+        12
       ],
       "anchor": [
         0.5,
@@ -3805,11 +4126,10 @@
     {
       "id": "player_shield",
       "category": "player",
-      "svg": "player/player_shield.svg",
-      "png": "png/player/player_shield.png",
+      "png": "player/player_shield.png",
       "size": [
-        64,
-        64
+        20,
+        20
       ],
       "anchor": [
         0.5,
@@ -3819,25 +4139,24 @@
       "hitbox": [
         {
           "type": "circle",
-          "r": 10,
-          "x": 0,
-          "y": 0
+          "r": 3,
+          "x": 0.0,
+          "y": 1.0
         }
       ],
       "tags": [
         "player",
         "pulse"
       ],
-      "description": "Игрок под щитом."
+      "description": "Огонёк под щитом."
     },
     {
       "id": "player_ghost",
       "category": "player",
-      "svg": "player/player_ghost.svg",
-      "png": "png/player/player_ghost.png",
+      "png": "player/player_ghost.png",
       "size": [
-        48,
-        48
+        12,
+        12
       ],
       "anchor": [
         0.5,
@@ -3854,11 +4173,10 @@
     {
       "id": "player_dash_trail",
       "category": "player",
-      "svg": "player/player_dash_trail.svg",
-      "png": "png/player/player_dash_trail.png",
+      "png": "player/player_dash_trail.png",
       "size": [
-        128,
-        48
+        32,
+        12
       ],
       "anchor": [
         1,
@@ -3875,11 +4193,10 @@
     {
       "id": "player_fragment_1",
       "category": "player",
-      "svg": "player/player_fragment_1.svg",
-      "png": "png/player/player_fragment_1.png",
+      "png": "player/player_fragment_1.png",
       "size": [
-        16,
-        16
+        4,
+        4
       ],
       "anchor": [
         0.5,
@@ -3892,16 +4209,15 @@
         "fx",
         "spin"
       ],
-      "description": "Осколок игрока при «смерти» (разлетаются в стороны)."
+      "description": "Искорка игрока при «смерти» (разлетаются в стороны)."
     },
     {
       "id": "player_fragment_2",
       "category": "player",
-      "svg": "player/player_fragment_2.svg",
-      "png": "png/player/player_fragment_2.png",
+      "png": "player/player_fragment_2.png",
       "size": [
-        16,
-        16
+        4,
+        4
       ],
       "anchor": [
         0.5,
@@ -3914,16 +4230,15 @@
         "fx",
         "spin"
       ],
-      "description": "Осколок игрока при «смерти» (разлетаются в стороны)."
+      "description": "Искорка игрока при «смерти» (разлетаются в стороны)."
     },
     {
       "id": "player_fragment_3",
       "category": "player",
-      "svg": "player/player_fragment_3.svg",
-      "png": "png/player/player_fragment_3.png",
+      "png": "player/player_fragment_3.png",
       "size": [
-        16,
-        16
+        4,
+        4
       ],
       "anchor": [
         0.5,
@@ -3936,16 +4251,15 @@
         "fx",
         "spin"
       ],
-      "description": "Осколок игрока при «смерти» (разлетаются в стороны)."
+      "description": "Искорка игрока при «смерти» (разлетаются в стороны)."
     },
     {
       "id": "player_fragment_4",
       "category": "player",
-      "svg": "player/player_fragment_4.svg",
-      "png": "png/player/player_fragment_4.png",
+      "png": "player/player_fragment_4.png",
       "size": [
-        16,
-        16
+        4,
+        4
       ],
       "anchor": [
         0.5,
@@ -3958,16 +4272,308 @@
         "fx",
         "spin"
       ],
-      "description": "Осколок игрока при «смерти» (разлетаются в стороны)."
+      "description": "Искорка игрока при «смерти» (разлетаются в стороны)."
+    },
+    {
+      "id": "street_lamp",
+      "category": "props",
+      "png": "props/street_lamp.png",
+      "size": [
+        16,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor"
+      ],
+      "description": "Уличный фонарь (выключен). Привязка — низ столба."
+    },
+    {
+      "id": "street_lamp_lit",
+      "category": "props",
+      "png": "props/street_lamp_lit.png",
+      "size": [
+        48,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor",
+        "flicker"
+      ],
+      "description": "Горящий фонарь с конусом света в тумане. Привязка — низ столба."
+    },
+    {
+      "id": "house_home",
+      "category": "props",
+      "png": "props/house_home.png",
+      "size": [
+        48,
+        28
+      ],
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor",
+        "goal",
+        "twinkle"
+      ],
+      "description": "Дом с горящими окнами — цель уровня, «дорога домой». Привязка — низ."
+    },
+    {
+      "id": "house_dark",
+      "category": "props",
+      "png": "props/house_dark.png",
+      "size": [
+        48,
+        28
+      ],
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor"
+      ],
+      "description": "Тёмный чужой дом по дороге. Привязка — низ."
+    },
+    {
+      "id": "bench",
+      "category": "props",
+      "png": "props/bench.png",
+      "size": [
+        32,
+        16
+      ],
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor"
+      ],
+      "description": "Скамейка у дороги. Привязка — низ."
+    },
+    {
+      "id": "fence",
+      "category": "props",
+      "png": "props/fence.png",
+      "size": [
+        32,
+        16
+      ],
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor",
+        "tile-x"
+      ],
+      "description": "Секция забора. Бесшовно повторяется по горизонтали."
+    },
+    {
+      "id": "tree_fog",
+      "category": "props",
+      "png": "props/tree_fog.png",
+      "size": [
+        48,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor"
+      ],
+      "description": "Силуэт дерева в тумане (для дневной сцены). Привязка — низ."
+    },
+    {
+      "id": "building_fog",
+      "category": "props",
+      "png": "props/building_fog.png",
+      "size": [
+        64,
+        48
+      ],
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor"
+      ],
+      "description": "Силуэт здания в тумане. Привязка — низ."
+    },
+    {
+      "id": "road_sign_home",
+      "category": "props",
+      "png": "props/road_sign_home.png",
+      "size": [
+        16,
+        32
+      ],
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor",
+        "goal"
+      ],
+      "description": "Указатель «домой» со стрелкой. Привязка — низ."
+    },
+    {
+      "id": "locker",
+      "category": "props",
+      "png": "props/locker.png",
+      "size": [
+        16,
+        40
+      ],
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor"
+      ],
+      "description": "Шкафчик коридора. Привязка — низ."
+    },
+    {
+      "id": "locker_open",
+      "category": "props",
+      "png": "props/locker_open.png",
+      "size": [
+        16,
+        40
+      ],
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor"
+      ],
+      "description": "Открытый шкафчик. Привязка — низ."
+    },
+    {
+      "id": "double_door",
+      "category": "props",
+      "png": "props/double_door.png",
+      "size": [
+        48,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor",
+        "goal"
+      ],
+      "description": "Стеклянные двери в красной раме — выход из коридора. Привязка — низ."
+    },
+    {
+      "id": "exit_sign",
+      "category": "props",
+      "png": "props/exit_sign.png",
+      "size": [
+        16,
+        8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor",
+        "flicker"
+      ],
+      "description": "Табличка выхода со стрелкой."
+    },
+    {
+      "id": "ceiling_lamp",
+      "category": "props",
+      "png": "props/ceiling_lamp.png",
+      "size": [
+        32,
+        8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor",
+        "flicker"
+      ],
+      "description": "Потолочная лампа дневного света."
+    },
+    {
+      "id": "fire_extinguisher",
+      "category": "props",
+      "png": "props/fire_extinguisher.png",
+      "size": [
+        8,
+        16
+      ],
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor"
+      ],
+      "description": "Огнетушитель на стене коридора."
     },
     {
       "id": "glow_soft_white",
       "category": "fx",
-      "svg": "fx/glow_soft_white.svg",
-      "png": "png/fx/glow_soft_white.png",
+      "png": "fx/glow_soft_white.png",
       "size": [
-        128,
-        128
+        32,
+        32
       ],
       "anchor": [
         0.5,
@@ -3979,16 +4585,15 @@
         "fx",
         "pulse"
       ],
-      "description": "Мягкое белое свечение. Подкладывается под объекты."
+      "description": "Мягкое белое свечение дизерингом. Подкладывается под объекты."
     },
     {
       "id": "glow_soft_hazard",
       "category": "fx",
-      "svg": "fx/glow_soft_hazard.svg",
-      "png": "png/fx/glow_soft_hazard.png",
+      "png": "fx/glow_soft_hazard.png",
       "size": [
-        128,
-        128
+        32,
+        32
       ],
       "anchor": [
         0.5,
@@ -4000,16 +4605,15 @@
         "fx",
         "pulse"
       ],
-      "description": "Мягкое огненное свечение. Подкладывается под объекты."
+      "description": "Мягкое огненное свечение дизерингом. Подкладывается под объекты."
     },
     {
       "id": "glow_soft_player",
       "category": "fx",
-      "svg": "fx/glow_soft_player.svg",
-      "png": "png/fx/glow_soft_player.png",
+      "png": "fx/glow_soft_player.png",
       "size": [
-        128,
-        128
+        32,
+        32
       ],
       "anchor": [
         0.5,
@@ -4021,16 +4625,35 @@
         "fx",
         "pulse"
       ],
-      "description": "Мягкое мятное свечение. Подкладывается под объекты."
+      "description": "Мягкое тёплое свечение дизерингом. Подкладывается под объекты."
+    },
+    {
+      "id": "glow_soft_lamp",
+      "category": "fx",
+      "png": "fx/glow_soft_lamp.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "fx",
+        "pulse"
+      ],
+      "description": "Мягкое фонарное свечение дизерингом. Подкладывается под объекты."
     },
     {
       "id": "beam_flare",
       "category": "fx",
-      "svg": "fx/beam_flare.svg",
-      "png": "png/fx/beam_flare.png",
+      "png": "fx/beam_flare.png",
       "size": [
-        128,
-        128
+        32,
+        32
       ],
       "anchor": [
         0.5,
@@ -4047,11 +4670,10 @@
     {
       "id": "flash_burst",
       "category": "fx",
-      "svg": "fx/flash_burst.svg",
-      "png": "png/fx/flash_burst.png",
+      "png": "fx/flash_burst.png",
       "size": [
-        256,
-        256
+        64,
+        64
       ],
       "anchor": [
         0.5,
@@ -4063,16 +4685,15 @@
         "fx",
         "expand"
       ],
-      "description": "Белая вспышка на сильную долю (экранный акцент)."
+      "description": "Вспышка на сильную долю (экранный акцент)."
     },
     {
       "id": "beat_ring",
       "category": "fx",
-      "svg": "fx/beat_ring.svg",
-      "png": "png/fx/beat_ring.png",
+      "png": "fx/beat_ring.png",
       "size": [
-        256,
-        256
+        64,
+        64
       ],
       "anchor": [
         0.5,
@@ -4089,11 +4710,10 @@
     {
       "id": "hit_spark",
       "category": "fx",
-      "svg": "fx/hit_spark.svg",
-      "png": "png/fx/hit_spark.png",
+      "png": "fx/hit_spark.png",
       "size": [
-        128,
-        128
+        32,
+        32
       ],
       "anchor": [
         0.5,
@@ -4105,16 +4725,15 @@
         "fx",
         "expand"
       ],
-      "description": "Искры от попадания или столкновения."
+      "description": "Искры от попадания."
     },
     {
       "id": "speed_lines",
       "category": "fx",
-      "svg": "fx/speed_lines.svg",
-      "png": "png/fx/speed_lines.png",
+      "png": "fx/speed_lines.png",
       "size": [
-        256,
-        128
+        64,
+        32
       ],
       "anchor": [
         0.5,
@@ -4126,16 +4745,15 @@
         "fx",
         "flicker"
       ],
-      "description": "Линии скорости для рывков и быстрых участков."
+      "description": "Линии скорости для рывков."
     },
     {
       "id": "hazard_stripes",
       "category": "fx",
-      "svg": "fx/hazard_stripes.svg",
-      "png": "png/fx/hazard_stripes.png",
+      "png": "fx/hazard_stripes.png",
       "size": [
-        128,
-        128
+        32,
+        32
       ],
       "anchor": [
         0.5,
@@ -4153,11 +4771,10 @@
     {
       "id": "telegraph_corners",
       "category": "fx",
-      "svg": "fx/telegraph_corners.svg",
-      "png": "png/fx/telegraph_corners.png",
+      "png": "fx/telegraph_corners.png",
       "size": [
-        128,
-        128
+        32,
+        32
       ],
       "anchor": [
         0.5,
@@ -4170,16 +4787,15 @@
         "telegraph",
         "blink"
       ],
-      "description": "Уголки-рамка для выделения зоны атаки. Растягиваются."
+      "description": "Уголки-рамка для выделения зоны атаки."
     },
     {
       "id": "smoke_puff",
       "category": "fx",
-      "svg": "fx/smoke_puff.svg",
-      "png": "png/fx/smoke_puff.png",
+      "png": "fx/smoke_puff.png",
       "size": [
-        64,
-        64
+        16,
+        16
       ],
       "anchor": [
         0.5,
@@ -4191,16 +4807,94 @@
         "fx",
         "expand"
       ],
-      "description": "Облачко дыма после взрыва или приземления."
+      "description": "Облачко дыма после взрыва."
+    },
+    {
+      "id": "fog_wisp_1",
+      "category": "fx",
+      "png": "fx/fog_wisp_1.png",
+      "size": [
+        64,
+        16
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "fx",
+        "drift"
+      ],
+      "description": "Клочок тумана: медленно плывёт поверх сцены."
+    },
+    {
+      "id": "fog_wisp_2",
+      "category": "fx",
+      "png": "fx/fog_wisp_2.png",
+      "size": [
+        64,
+        16
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "fx",
+        "drift"
+      ],
+      "description": "Клочок тумана: медленно плывёт поверх сцены."
+    },
+    {
+      "id": "fog_wisp_3",
+      "category": "fx",
+      "png": "fx/fog_wisp_3.png",
+      "size": [
+        64,
+        16
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "fx",
+        "drift"
+      ],
+      "description": "Клочок тумана: медленно плывёт поверх сцены."
+    },
+    {
+      "id": "raindrop",
+      "category": "fx",
+      "png": "fx/raindrop.png",
+      "size": [
+        2,
+        8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "fx"
+      ],
+      "description": "Капля дождя для ночной сцены."
     },
     {
       "id": "dust_dot",
       "category": "fx",
-      "svg": "fx/dust_dot.svg",
-      "png": "png/fx/dust_dot.png",
+      "png": "fx/dust_dot.png",
       "size": [
-        16,
-        16
+        3,
+        3
       ],
       "anchor": [
         0.5,
@@ -4212,16 +4906,15 @@
         "fx",
         "twinkle"
       ],
-      "description": "Пылинка для фона."
+      "description": "Пылинка в свете ламп."
     },
     {
       "id": "ember",
       "category": "fx",
-      "svg": "fx/ember.svg",
-      "png": "png/fx/ember.png",
+      "png": "fx/ember.png",
       "size": [
-        16,
-        16
+        3,
+        3
       ],
       "anchor": [
         0.5,
@@ -4233,16 +4926,15 @@
         "fx",
         "twinkle"
       ],
-      "description": "Тлеющая искра (летит от огненных атак)."
+      "description": "Тлеющая искра от огненных атак."
     },
     {
       "id": "trail_dot",
       "category": "fx",
-      "svg": "fx/trail_dot.svg",
-      "png": "png/fx/trail_dot.png",
+      "png": "fx/trail_dot.png",
       "size": [
-        16,
-        16
+        3,
+        3
       ],
       "anchor": [
         0.5,
@@ -4254,16 +4946,15 @@
         "fx",
         "player"
       ],
-      "description": "Точка следа за игроком."
+      "description": "Точка следа за огоньком."
     },
     {
       "id": "health_pip_full",
       "category": "ui",
-      "svg": "ui/health_pip_full.svg",
-      "png": "png/ui/health_pip_full.png",
+      "png": "ui/health_pip_full.png",
       "size": [
-        32,
-        32
+        8,
+        8
       ],
       "anchor": [
         0.5,
@@ -4274,16 +4965,15 @@
       "tags": [
         "ui"
       ],
-      "description": "Ячейка здоровья: полная."
+      "description": "Жизнь: полная (маленький огонёк)."
     },
     {
       "id": "health_pip_empty",
       "category": "ui",
-      "svg": "ui/health_pip_empty.svg",
-      "png": "png/ui/health_pip_empty.png",
+      "png": "ui/health_pip_empty.png",
       "size": [
-        32,
-        32
+        8,
+        8
       ],
       "anchor": [
         0.5,
@@ -4294,16 +4984,15 @@
       "tags": [
         "ui"
       ],
-      "description": "Ячейка здоровья: пустая."
+      "description": "Жизнь: потеряна."
     },
     {
       "id": "beat_marker",
       "category": "ui",
-      "svg": "ui/beat_marker.svg",
-      "png": "png/ui/beat_marker.png",
+      "png": "ui/beat_marker.png",
       "size": [
-        32,
-        32
+        8,
+        8
       ],
       "anchor": [
         0.5,
@@ -4320,11 +5009,10 @@
     {
       "id": "beat_marker_strong",
       "category": "ui",
-      "svg": "ui/beat_marker_strong.svg",
-      "png": "png/ui/beat_marker_strong.png",
+      "png": "ui/beat_marker_strong.png",
       "size": [
-        32,
-        32
+        8,
+        8
       ],
       "anchor": [
         0.5,
@@ -4341,11 +5029,10 @@
     {
       "id": "progress_bar_frame",
       "category": "ui",
-      "svg": "ui/progress_bar_frame.svg",
-      "png": "png/ui/progress_bar_frame.png",
+      "png": "ui/progress_bar_frame.png",
       "size": [
-        512,
-        32
+        128,
+        8
       ],
       "anchor": [
         0.5,
@@ -4357,16 +5044,15 @@
         "ui",
         "stretch-x"
       ],
-      "description": "Рамка полосы прогресса уровня."
+      "description": "Рамка полосы прогресса пути домой."
     },
     {
       "id": "progress_bar_fill",
       "category": "ui",
-      "svg": "ui/progress_bar_fill.svg",
-      "png": "png/ui/progress_bar_fill.png",
+      "png": "ui/progress_bar_fill.png",
       "size": [
-        512,
-        32
+        128,
+        8
       ],
       "anchor": [
         0.5,
@@ -4378,16 +5064,77 @@
         "ui",
         "stretch-x"
       ],
-      "description": "Заливка полосы прогресса (обрезать по доле пройденного)."
+      "description": "Заливка полосы прогресса (обрезать по доле пути)."
+    },
+    {
+      "id": "home_icon",
+      "category": "ui",
+      "png": "ui/home_icon.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "ui",
+        "goal",
+        "pulse"
+      ],
+      "description": "Значок дома — цель уровня на карте."
+    },
+    {
+      "id": "key_icon",
+      "category": "ui",
+      "png": "ui/key_icon.png",
+      "size": [
+        12,
+        8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "ui",
+        "goal",
+        "twinkle"
+      ],
+      "description": "Ключ от дома (собирается на уровне)."
+    },
+    {
+      "id": "map_pin",
+      "category": "ui",
+      "png": "ui/map_pin.png",
+      "size": [
+        12,
+        16
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "ui",
+        "pulse"
+      ],
+      "description": "Метка «ты здесь» на карте пути."
     },
     {
       "id": "checkpoint_marker",
       "category": "ui",
-      "svg": "ui/checkpoint_marker.svg",
-      "png": "png/ui/checkpoint_marker.png",
+      "png": "ui/checkpoint_marker.png",
       "size": [
-        64,
-        64
+        16,
+        16
       ],
       "anchor": [
         0.5,
@@ -4403,11 +5150,10 @@
     {
       "id": "level_node",
       "category": "ui",
-      "svg": "ui/level_node.svg",
-      "png": "png/ui/level_node.png",
+      "png": "ui/level_node.png",
       "size": [
-        64,
-        64
+        16,
+        16
       ],
       "anchor": [
         0.5,
@@ -4424,11 +5170,10 @@
     {
       "id": "level_node_cleared",
       "category": "ui",
-      "svg": "ui/level_node_cleared.svg",
-      "png": "png/ui/level_node_cleared.png",
+      "png": "ui/level_node_cleared.png",
       "size": [
-        64,
-        64
+        16,
+        16
       ],
       "anchor": [
         0.5,
@@ -4444,11 +5189,10 @@
     {
       "id": "level_node_locked",
       "category": "ui",
-      "svg": "ui/level_node_locked.svg",
-      "png": "png/ui/level_node_locked.png",
+      "png": "ui/level_node_locked.png",
       "size": [
-        64,
-        64
+        16,
+        16
       ],
       "anchor": [
         0.5,

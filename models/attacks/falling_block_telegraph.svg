@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <title>falling_block_telegraph</title>
-  <rect x="10" y="10" width="108" height="108" rx="8" fill="#FF5A3C" fill-opacity="0.1" stroke="#FF5A3C" stroke-width="3" stroke-opacity="0.85" stroke-dasharray="14 10"/>
-  <polyline points="44,40 64,60 84,40" stroke="#FF5A3C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85" fill="none"/>
-  <polyline points="44,66 64,86 84,66" stroke="#FF5A3C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.45" fill="none"/>
-</svg>

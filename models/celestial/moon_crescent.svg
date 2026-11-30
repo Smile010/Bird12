@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <title>moon_crescent</title>
-  <defs><radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#DDE2FF" stop-opacity="0.16"/><stop offset="0.7" stop-color="#DDE2FF" stop-opacity="0.16"/><stop offset="1" stop-color="#DDE2FF" stop-opacity="0"/></radialGradient></defs>
-  <circle cx="128" cy="128" r="126.96" fill="url(#halo)"/>
-  <defs><radialGradient id="surface" gradientUnits="userSpaceOnUse" cx="128" cy="128" r="92" fx="96.72" fy="93.04"><stop offset="0" stop-color="#FFF6EC" stop-opacity="1"/><stop offset="0.55" stop-color="#DDE2FF" stop-opacity="1"/><stop offset="1" stop-color="#9EA6D8" stop-opacity="1"/></radialGradient></defs>
-  <g transform="rotate(-20 128 128)"><circle cx="128" cy="128" r="92" fill="#5B6399" fill-opacity="0.3" stroke="#9EA6D8" stroke-opacity="0.35" stroke-width="1.5"/><path d="M128,36 A92 92 0 0 0 128,220 A50.6 92 0 0 1 128,36 Z" fill="url(#surface)"/><circle cx="72" cy="96" r="6" fill="#5B6399" fill-opacity="0.32" stroke="#9EA6D8" stroke-opacity="0.6" stroke-width="2"/></g>
-</svg>
