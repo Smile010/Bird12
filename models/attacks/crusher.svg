@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="128" viewBox="0 0 256 128">
+  <title>crusher</title>
+  <rect x="4" y="4" width="248" height="84" rx="6" fill="#FF5A3C" stroke="#FFC15E" stroke-width="2.5"/>
+  <polygon points="12,28 24,16 36,16 12,40" fill="#FFC15E" fill-opacity="0.2"/>
+  <polygon points="12,64 60,16 72,16 12,76 12,76" fill="#FFC15E" fill-opacity="0.2"/>
+  <polygon points="96,16 108,16 48,76 36,76" fill="#FFC15E" fill-opacity="0.2"/>
+  <polygon points="132,16 144,16 84,76 72,76" fill="#FFC15E" fill-opacity="0.2"/>
+  <polygon points="168,16 180,16 120,76 108,76" fill="#FFC15E" fill-opacity="0.2"/>
+  <polygon points="204,16 216,16 156,76 144,76" fill="#FFC15E" fill-opacity="0.2"/>
+  <polygon points="240,16 244,16 244,24 192,76 180,76" fill="#FFC15E" fill-opacity="0.2"/>
+  <polygon points="244,48 244,60 228,76 216,76" fill="#FFC15E" fill-opacity="0.2"/>
+  <polygon points="2,86 16,124 30,86" fill="#FF5A3C" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="34,86 48,124 62,86" fill="#FF5A3C" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="66,86 80,124 94,86" fill="#FF5A3C" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="98,86 112,124 126,86" fill="#FF5A3C" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="130,86 144,124 158,86" fill="#FF5A3C" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="162,86 176,124 190,86" fill="#FF5A3C" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="194,86 208,124 222,86" fill="#FF5A3C" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="226,86 240,124 254,86" fill="#FF5A3C" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

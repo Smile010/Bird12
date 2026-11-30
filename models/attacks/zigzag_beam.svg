@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="96" viewBox="0 0 512 96">
+  <title>zigzag_beam</title>
+  <polyline points="0,20 32,76 64,20 96,76 128,20 160,76 192,20 224,76 256,20 288,76 320,20 352,76 384,20 416,76 448,20 480,76 512,20" stroke="#FF5A3C" stroke-opacity="0.22" stroke-width="30" stroke-linejoin="round" fill="none"/>
+  <polyline points="0,20 32,76 64,20 96,76 128,20 160,76 192,20 224,76 256,20 288,76 320,20 352,76 384,20 416,76 448,20 480,76 512,20" stroke="#FF5A3C" stroke-width="14" stroke-linejoin="miter" fill="none"/>
+  <polyline points="0,20 32,76 64,20 96,76 128,20 160,76 192,20 224,76 256,20 288,76 320,20 352,76 384,20 416,76 448,20 480,76 512,20" stroke="#FFF6EC" stroke-width="3" stroke-opacity="0.9" stroke-linejoin="miter" fill="none"/>
+</svg>

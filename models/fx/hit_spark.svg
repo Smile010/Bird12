@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>hit_spark</title>
+  <polygon points="77.42,67.98 117.59,86.2 76.3,70.68" fill="#FFF6EC"/>
+  <polygon points="70.68,76.3 79.31,100.96 67.98,77.42" fill="#FFC15E"/>
+  <polygon points="60.02,77.42 41.8,117.59 57.32,76.3" fill="#FFF6EC"/>
+  <polygon points="51.7,70.68 27.04,79.31 50.58,67.98" fill="#FFC15E"/>
+  <polygon points="50.58,60.02 10.41,41.8 51.7,57.32" fill="#FFF6EC"/>
+  <polygon points="57.32,51.7 48.69,27.04 60.02,50.58" fill="#FFC15E"/>
+  <polygon points="67.98,50.58 86.2,10.41 70.68,51.7" fill="#FFF6EC"/>
+  <polygon points="76.3,57.32 100.96,48.69 77.42,60.02" fill="#FFC15E"/>
+  <circle cx="64" cy="64" r="8" fill="#FFF6EC"/>
+</svg>

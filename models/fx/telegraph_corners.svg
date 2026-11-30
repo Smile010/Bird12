@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>telegraph_corners</title>
+  <polyline points="6,34 6,6 34,6" stroke="#FF5A3C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <polyline points="94,6 122,6 122,34" stroke="#FF5A3C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <polyline points="122,94 122,122 94,122" stroke="#FF5A3C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <polyline points="34,122 6,122 6,94" stroke="#FF5A3C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

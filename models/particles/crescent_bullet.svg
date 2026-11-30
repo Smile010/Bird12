@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <title>crescent_bullet</title>
+  <defs><radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FF5A3C" stop-opacity="0.35"/><stop offset="0.45" stop-color="#FF5A3C" stop-opacity="0.19"/><stop offset="1" stop-color="#FF5A3C" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="24" cy="24" r="24" fill="url(#glow)"/>
+  <path d="M24,5 A19 19 0 0 0 24,43 A8.55 19 0 0 1 24,5 Z" fill="#FF5A3C" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round" transform="rotate(180 24 24)"/>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>bullet_ring</title>
+  <defs><radialGradient id="orbGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FF5A3C" stop-opacity="0.6"/><stop offset="0.5" stop-color="#FF5A3C" stop-opacity="0.6"/><stop offset="1" stop-color="#FF5A3C" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="228" cy="128" r="18" fill="url(#orbGlow)"/>
+  <circle cx="228" cy="128" r="9" fill="#FF5A3C"/>
+  <circle cx="228" cy="128" r="4.14" fill="#FFF6EC"/>
+  <circle cx="220.39" cy="166.27" r="18" fill="url(#orbGlow)"/>
+  <circle cx="220.39" cy="166.27" r="9" fill="#FF5A3C"/>
+  <circle cx="220.39" cy="166.27" r="4.14" fill="#FFF6EC"/>
+  <circle cx="198.71" cy="198.71" r="18" fill="url(#orbGlow)"/>
+  <circle cx="198.71" cy="198.71" r="9" fill="#FF5A3C"/>
+  <circle cx="198.71" cy="198.71" r="4.14" fill="#FFF6EC"/>
+  <circle cx="166.27" cy="220.39" r="18" fill="url(#orbGlow)"/>
+  <circle cx="166.27" cy="220.39" r="9" fill="#FF5A3C"/>
+  <circle cx="166.27" cy="220.39" r="4.14" fill="#FFF6EC"/>
+  <circle cx="128" cy="228" r="18" fill="url(#orbGlow)"/>
+  <circle cx="128" cy="228" r="9" fill="#FF5A3C"/>
+  <circle cx="128" cy="228" r="4.14" fill="#FFF6EC"/>
+  <circle cx="89.73" cy="220.39" r="18" fill="url(#orbGlow)"/>
+  <circle cx="89.73" cy="220.39" r="9" fill="#FF5A3C"/>
+  <circle cx="89.73" cy="220.39" r="4.14" fill="#FFF6EC"/>
+  <circle cx="57.29" cy="198.71" r="18" fill="url(#orbGlow)"/>
+  <circle cx="57.29" cy="198.71" r="9" fill="#FF5A3C"/>
+  <circle cx="57.29" cy="198.71" r="4.14" fill="#FFF6EC"/>
+  <circle cx="35.61" cy="166.27" r="18" fill="url(#orbGlow)"/>
+  <circle cx="35.61" cy="166.27" r="9" fill="#FF5A3C"/>
+  <circle cx="35.61" cy="166.27" r="4.14" fill="#FFF6EC"/>
+  <circle cx="28" cy="128" r="18" fill="url(#orbGlow)"/>
+  <circle cx="28" cy="128" r="9" fill="#FF5A3C"/>
+  <circle cx="28" cy="128" r="4.14" fill="#FFF6EC"/>
+  <circle cx="35.61" cy="89.73" r="18" fill="url(#orbGlow)"/>
+  <circle cx="35.61" cy="89.73" r="9" fill="#FF5A3C"/>
+  <circle cx="35.61" cy="89.73" r="4.14" fill="#FFF6EC"/>
+  <circle cx="57.29" cy="57.29" r="18" fill="url(#orbGlow)"/>
+  <circle cx="57.29" cy="57.29" r="9" fill="#FF5A3C"/>
+  <circle cx="57.29" cy="57.29" r="4.14" fill="#FFF6EC"/>
+  <circle cx="89.73" cy="35.61" r="18" fill="url(#orbGlow)"/>
+  <circle cx="89.73" cy="35.61" r="9" fill="#FF5A3C"/>
+  <circle cx="89.73" cy="35.61" r="4.14" fill="#FFF6EC"/>
+  <circle cx="128" cy="28" r="18" fill="url(#orbGlow)"/>
+  <circle cx="128" cy="28" r="9" fill="#FF5A3C"/>
+  <circle cx="128" cy="28" r="4.14" fill="#FFF6EC"/>
+  <circle cx="166.27" cy="35.61" r="18" fill="url(#orbGlow)"/>
+  <circle cx="166.27" cy="35.61" r="9" fill="#FF5A3C"/>
+  <circle cx="166.27" cy="35.61" r="4.14" fill="#FFF6EC"/>
+  <circle cx="198.71" cy="57.29" r="18" fill="url(#orbGlow)"/>
+  <circle cx="198.71" cy="57.29" r="9" fill="#FF5A3C"/>
+  <circle cx="198.71" cy="57.29" r="4.14" fill="#FFF6EC"/>
+  <circle cx="220.39" cy="89.73" r="18" fill="url(#orbGlow)"/>
+  <circle cx="220.39" cy="89.73" r="9" fill="#FF5A3C"/>
+  <circle cx="220.39" cy="89.73" r="4.14" fill="#FFF6EC"/>
+</svg>

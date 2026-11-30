@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>warning_arrow</title>
+  <polyline points="30,24 70,64 30,104" stroke-opacity="0.45" stroke="#FF5A3C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <polyline points="62,24 102,64 62,104" stroke="#FF5A3C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

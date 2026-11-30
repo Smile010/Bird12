@@ -1,0 +1,4465 @@
+{
+  "version": 1,
+  "conventions": {
+    "anchor": "доля ширины и высоты; по умолчанию центр [0.5, 0.5]",
+    "direction": "направленные модели смотрят вправо (+X)",
+    "hitbox_units": "пиксели относительно точки привязки",
+    "harmful": "true — касание наносит урон игроку"
+  },
+  "categories": {
+    "celestial": {
+      "title": "Небесные тела",
+      "description": "Луны во всех фазах, солнце, кометы, метеоры. Декор и крупные атаки."
+    },
+    "particles": {
+      "title": "Частицы — маленькие атаки",
+      "description": "Пули, осколки, ноты и другие мелкие снаряды, которые летят пачками."
+    },
+    "attacks": {
+      "title": "Атаки",
+      "description": "Лазеры, стены, шипы, пилы, волны, взрывы. У многих есть пара «предупреждение → удар»."
+    },
+    "bosses": {
+      "title": "Боссы",
+      "description": "Геометрические детали для сборки боссов: ядра, оболочки, руки, приспешники."
+    },
+    "player": {
+      "title": "Игрок",
+      "description": "Фигуры игрока, цвета для кооператива и состояния: урон, щит, призрак, рывок."
+    },
+    "fx": {
+      "title": "Эффекты",
+      "description": "Свечения, вспышки, искры, полосы. Урона не наносят."
+    },
+    "ui": {
+      "title": "Интерфейс",
+      "description": "Здоровье, такт, прогресс уровня, контрольные точки, узлы карты уровней."
+    }
+  },
+  "models": [
+    {
+      "id": "moon_full",
+      "category": "celestial",
+      "svg": "celestial/moon_full.svg",
+      "png": "png/celestial/moon_full.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor",
+        "twinkle"
+      ],
+      "description": "Полная луна с кратерами и мягким ореолом. Фон или основа для атак."
+    },
+    {
+      "id": "moon_gibbous",
+      "category": "celestial",
+      "svg": "celestial/moon_gibbous.svg",
+      "png": "png/celestial/moon_gibbous.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor"
+      ],
+      "description": "Растущая луна (почти полная)."
+    },
+    {
+      "id": "moon_half",
+      "category": "celestial",
+      "svg": "celestial/moon_half.svg",
+      "png": "png/celestial/moon_half.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor"
+      ],
+      "description": "Половина луны, неосвещённая часть едва видна."
+    },
+    {
+      "id": "moon_crescent",
+      "category": "celestial",
+      "svg": "celestial/moon_crescent.svg",
+      "png": "png/celestial/moon_crescent.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor"
+      ],
+      "description": "Лунный серп."
+    },
+    {
+      "id": "moon_thin_crescent",
+      "category": "celestial",
+      "svg": "celestial/moon_thin_crescent.svg",
+      "png": "png/celestial/moon_thin_crescent.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor"
+      ],
+      "description": "Тонкий молодой месяц."
+    },
+    {
+      "id": "moon_hazard",
+      "category": "celestial",
+      "svg": "celestial/moon_hazard.svg",
+      "png": "png/celestial/moon_hazard.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 92,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "spin"
+      ],
+      "description": "Раскалённая луна с трещинами. Катится или падает на игрока как крупная атака."
+    },
+    {
+      "id": "moon_sickle",
+      "category": "celestial",
+      "svg": "celestial/moon_sickle.svg",
+      "png": "png/celestial/moon_sickle.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "poly",
+          "points": [
+            [
+              -0.0,
+              -92.0
+            ],
+            [
+              -23.8,
+              -88.9
+            ],
+            [
+              -46.0,
+              -79.7
+            ],
+            [
+              -65.1,
+              -65.1
+            ],
+            [
+              -79.7,
+              -46.0
+            ],
+            [
+              -88.9,
+              -23.8
+            ],
+            [
+              -92.0,
+              0.0
+            ],
+            [
+              -88.9,
+              23.8
+            ],
+            [
+              -79.7,
+              46.0
+            ],
+            [
+              -65.1,
+              65.1
+            ],
+            [
+              -46.0,
+              79.7
+            ],
+            [
+              -23.8,
+              88.9
+            ],
+            [
+              0.0,
+              92.0
+            ],
+            [
+              -25.4,
+              76.7
+            ],
+            [
+              -34.3,
+              61.3
+            ],
+            [
+              -39.8,
+              46.0
+            ],
+            [
+              -43.4,
+              30.7
+            ],
+            [
+              -45.4,
+              15.3
+            ],
+            [
+              -46.0,
+              0.0
+            ],
+            [
+              -45.4,
+              -15.3
+            ],
+            [
+              -43.4,
+              -30.7
+            ],
+            [
+              -39.8,
+              -46.0
+            ],
+            [
+              -34.3,
+              -61.3
+            ],
+            [
+              -25.4,
+              -76.7
+            ]
+          ]
+        }
+      ],
+      "tags": [
+        "spin"
+      ],
+      "description": "Опасный лунный серп: вращается и летит через арену."
+    },
+    {
+      "id": "moon_eclipse",
+      "category": "celestial",
+      "svg": "celestial/moon_eclipse.svg",
+      "png": "png/celestial/moon_eclipse.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor",
+        "pulse"
+      ],
+      "description": "Затмение: тёмный диск с огненной короной. Фон для фазы босса."
+    },
+    {
+      "id": "moon_fragment_1",
+      "category": "celestial",
+      "svg": "celestial/moon_fragment_1.svg",
+      "png": "png/celestial/moon_fragment_1.png",
+      "size": [
+        96,
+        96
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor",
+        "spin"
+      ],
+      "description": "Обломок разбитой луны (декор после взрыва)."
+    },
+    {
+      "id": "moon_fragment_2",
+      "category": "celestial",
+      "svg": "celestial/moon_fragment_2.svg",
+      "png": "png/celestial/moon_fragment_2.png",
+      "size": [
+        96,
+        96
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor",
+        "spin"
+      ],
+      "description": "Обломок разбитой луны (декор после взрыва)."
+    },
+    {
+      "id": "moon_fragment_3",
+      "category": "celestial",
+      "svg": "celestial/moon_fragment_3.svg",
+      "png": "png/celestial/moon_fragment_3.png",
+      "size": [
+        96,
+        96
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor",
+        "spin"
+      ],
+      "description": "Обломок разбитой луны (декор после взрыва)."
+    },
+    {
+      "id": "sun_flare",
+      "category": "celestial",
+      "svg": "celestial/sun_flare.svg",
+      "png": "png/celestial/sun_flare.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 62,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "spin",
+        "pulse"
+      ],
+      "description": "Солнце с лучами. Пульсирует в такт и обжигает при касании."
+    },
+    {
+      "id": "planet_ringed",
+      "category": "celestial",
+      "svg": "celestial/planet_ringed.svg",
+      "png": "png/celestial/planet_ringed.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor"
+      ],
+      "description": "Планета с кольцом. Фоновый объект."
+    },
+    {
+      "id": "star_4point",
+      "category": "celestial",
+      "svg": "celestial/star_4point.svg",
+      "png": "png/celestial/star_4point.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor",
+        "twinkle"
+      ],
+      "description": "Четырёхлучевая звезда-блик для фона."
+    },
+    {
+      "id": "star_5point",
+      "category": "celestial",
+      "svg": "celestial/star_5point.svg",
+      "png": "png/celestial/star_5point.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor",
+        "twinkle"
+      ],
+      "description": "Пятиконечная звезда для фона."
+    },
+    {
+      "id": "comet",
+      "category": "celestial",
+      "svg": "celestial/comet.svg",
+      "png": "png/celestial/comet.png",
+      "size": [
+        256,
+        96
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 18,
+          "x": 72.0,
+          "y": 0.0
+        }
+      ],
+      "tags": [
+        "directional"
+      ],
+      "description": "Комета с хвостом, летит вправо. Опасна только голова."
+    },
+    {
+      "id": "meteor_1",
+      "category": "celestial",
+      "svg": "celestial/meteor_1.svg",
+      "png": "png/celestial/meteor_1.png",
+      "size": [
+        96,
+        96
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 34,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "spin"
+      ],
+      "description": "Раскалённый метеор неправильной формы. Падает и вращается."
+    },
+    {
+      "id": "meteor_2",
+      "category": "celestial",
+      "svg": "celestial/meteor_2.svg",
+      "png": "png/celestial/meteor_2.png",
+      "size": [
+        96,
+        96
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 34,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "spin"
+      ],
+      "description": "Раскалённый метеор неправильной формы. Падает и вращается."
+    },
+    {
+      "id": "meteor_3",
+      "category": "celestial",
+      "svg": "celestial/meteor_3.svg",
+      "png": "png/celestial/meteor_3.png",
+      "size": [
+        96,
+        96
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 34,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "spin"
+      ],
+      "description": "Раскалённый метеор неправильной формы. Падает и вращается."
+    },
+    {
+      "id": "black_hole",
+      "category": "celestial",
+      "svg": "celestial/black_hole.svg",
+      "png": "png/celestial/black_hole.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "decor",
+        "spin"
+      ],
+      "description": "Чёрная дыра с аккреционным диском. Фон или центр притяжения."
+    },
+    {
+      "id": "orb_small",
+      "category": "particles",
+      "svg": "particles/orb_small.svg",
+      "png": "png/particles/orb_small.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 7,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "bullet"
+      ],
+      "description": "Маленькая светящаяся пуля — основной снаряд."
+    },
+    {
+      "id": "orb_medium",
+      "category": "particles",
+      "svg": "particles/orb_medium.svg",
+      "png": "png/particles/orb_medium.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 13,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "bullet"
+      ],
+      "description": "Средняя пуля."
+    },
+    {
+      "id": "orb_large",
+      "category": "particles",
+      "svg": "particles/orb_large.svg",
+      "png": "png/particles/orb_large.png",
+      "size": [
+        128,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 29,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "bullet",
+        "pulse"
+      ],
+      "description": "Крупный шар; при ударе распадается на мелкие пули."
+    },
+    {
+      "id": "pellet_round",
+      "category": "particles",
+      "svg": "particles/pellet_round.svg",
+      "png": "png/particles/pellet_round.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 10,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "bullet"
+      ],
+      "description": "Круглая «твёрдая» пуля с ободком."
+    },
+    {
+      "id": "pellet_square",
+      "category": "particles",
+      "svg": "particles/pellet_square.svg",
+      "png": "png/particles/pellet_square.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 18,
+          "h": 18,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "bullet",
+        "spin"
+      ],
+      "description": "Квадратная пуля."
+    },
+    {
+      "id": "pellet_diamond",
+      "category": "particles",
+      "svg": "particles/pellet_diamond.svg",
+      "png": "png/particles/pellet_diamond.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 9,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "bullet",
+        "spin"
+      ],
+      "description": "Ромбовидная пуля."
+    },
+    {
+      "id": "pellet_triangle",
+      "category": "particles",
+      "svg": "particles/pellet_triangle.svg",
+      "png": "png/particles/pellet_triangle.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 8,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "bullet",
+        "directional"
+      ],
+      "description": "Треугольная пуля, остриё смотрит по направлению полёта."
+    },
+    {
+      "id": "pellet_hex",
+      "category": "particles",
+      "svg": "particles/pellet_hex.svg",
+      "png": "png/particles/pellet_hex.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 10,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "bullet",
+        "spin"
+      ],
+      "description": "Шестиугольная пуля."
+    },
+    {
+      "id": "spark",
+      "category": "particles",
+      "svg": "particles/spark.svg",
+      "png": "png/particles/spark.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 4,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "bullet",
+        "twinkle"
+      ],
+      "description": "Искра: крошечный быстрый снаряд."
+    },
+    {
+      "id": "shard_1",
+      "category": "particles",
+      "svg": "particles/shard_1.svg",
+      "png": "png/particles/shard_1.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 34,
+          "h": 10,
+          "x": 4.0,
+          "y": 0.0
+        }
+      ],
+      "tags": [
+        "bullet",
+        "directional"
+      ],
+      "description": "Острый осколок, летит остриём вперёд."
+    },
+    {
+      "id": "shard_2",
+      "category": "particles",
+      "svg": "particles/shard_2.svg",
+      "png": "png/particles/shard_2.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 34,
+          "h": 10,
+          "x": 4.0,
+          "y": 0.0
+        }
+      ],
+      "tags": [
+        "bullet",
+        "directional"
+      ],
+      "description": "Острый осколок, летит остриём вперёд."
+    },
+    {
+      "id": "shard_3",
+      "category": "particles",
+      "svg": "particles/shard_3.svg",
+      "png": "png/particles/shard_3.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 34,
+          "h": 10,
+          "x": 4.0,
+          "y": 0.0
+        }
+      ],
+      "tags": [
+        "bullet",
+        "directional"
+      ],
+      "description": "Острый осколок, летит остриём вперёд."
+    },
+    {
+      "id": "needle",
+      "category": "particles",
+      "svg": "particles/needle.svg",
+      "png": "png/particles/needle.png",
+      "size": [
+        64,
+        16
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 56,
+          "h": 6,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "bullet",
+        "directional"
+      ],
+      "description": "Игла: длинный тонкий снаряд для быстрых очередей."
+    },
+    {
+      "id": "ring_bullet",
+      "category": "particles",
+      "svg": "particles/ring_bullet.svg",
+      "png": "png/particles/ring_bullet.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 20,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "bullet",
+        "pulse"
+      ],
+      "description": "Пуля-кольцо."
+    },
+    {
+      "id": "star_bullet",
+      "category": "particles",
+      "svg": "particles/star_bullet.svg",
+      "png": "png/particles/star_bullet.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 14,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "bullet",
+        "spin"
+      ],
+      "description": "Звезда-пуля, вращается в полёте."
+    },
+    {
+      "id": "arrow_bullet",
+      "category": "particles",
+      "svg": "particles/arrow_bullet.svg",
+      "png": "png/particles/arrow_bullet.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 40,
+          "h": 14,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "bullet",
+        "directional"
+      ],
+      "description": "Стрела-пуля."
+    },
+    {
+      "id": "plus_bullet",
+      "category": "particles",
+      "svg": "particles/plus_bullet.svg",
+      "png": "png/particles/plus_bullet.png",
+      "size": [
+        40,
+        40
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 12,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "bullet",
+        "spin"
+      ],
+      "description": "Пуля-крестик."
+    },
+    {
+      "id": "note_bullet",
+      "category": "particles",
+      "svg": "particles/note_bullet.svg",
+      "png": "png/particles/note_bullet.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 12,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "bullet",
+        "pulse"
+      ],
+      "description": "Пуля-нота: летит в ритм музыки."
+    },
+    {
+      "id": "double_note_bullet",
+      "category": "particles",
+      "svg": "particles/double_note_bullet.svg",
+      "png": "png/particles/double_note_bullet.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 22,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "bullet",
+        "pulse"
+      ],
+      "description": "Двойная нота (две восьмые)."
+    },
+    {
+      "id": "crescent_bullet",
+      "category": "particles",
+      "svg": "particles/crescent_bullet.svg",
+      "png": "png/particles/crescent_bullet.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 14,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "bullet",
+        "directional"
+      ],
+      "description": "Пуля-полумесяц, выпуклой стороной вперёд."
+    },
+    {
+      "id": "streak",
+      "category": "particles",
+      "svg": "particles/streak.svg",
+      "png": "png/particles/streak.png",
+      "size": [
+        64,
+        16
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 5,
+          "x": 26.0,
+          "y": 0.0
+        }
+      ],
+      "tags": [
+        "bullet",
+        "directional"
+      ],
+      "description": "Светящийся росчерк — быстрая пуля с шлейфом."
+    },
+    {
+      "id": "bubble",
+      "category": "particles",
+      "svg": "particles/bubble.svg",
+      "png": "png/particles/bubble.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 20,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "bullet",
+        "pulse"
+      ],
+      "description": "Полупрозрачный пузырь-пуля."
+    },
+    {
+      "id": "debris_1",
+      "category": "particles",
+      "svg": "particles/debris_1.svg",
+      "png": "png/particles/debris_1.png",
+      "size": [
+        24,
+        24
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "fx",
+        "spin"
+      ],
+      "description": "Мелкий обломок после взрыва (без урона)."
+    },
+    {
+      "id": "debris_2",
+      "category": "particles",
+      "svg": "particles/debris_2.svg",
+      "png": "png/particles/debris_2.png",
+      "size": [
+        24,
+        24
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "fx",
+        "spin"
+      ],
+      "description": "Мелкий обломок после взрыва (без урона)."
+    },
+    {
+      "id": "debris_3",
+      "category": "particles",
+      "svg": "particles/debris_3.svg",
+      "png": "png/particles/debris_3.png",
+      "size": [
+        24,
+        24
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "fx",
+        "spin"
+      ],
+      "description": "Мелкий обломок после взрыва (без урона)."
+    },
+    {
+      "id": "debris_4",
+      "category": "particles",
+      "svg": "particles/debris_4.svg",
+      "png": "png/particles/debris_4.png",
+      "size": [
+        24,
+        24
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "fx",
+        "spin"
+      ],
+      "description": "Мелкий обломок после взрыва (без урона)."
+    },
+    {
+      "id": "laser_telegraph",
+      "category": "attacks",
+      "svg": "attacks/laser_telegraph.svg",
+      "png": "png/attacks/laser_telegraph.png",
+      "size": [
+        512,
+        64
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "telegraph",
+        "blink",
+        "stretch-x"
+      ],
+      "description": "Предупреждение о лазере: пунктирная полоса там, где через такт ударит луч. Тянется по ширине."
+    },
+    {
+      "id": "laser_active",
+      "category": "attacks",
+      "svg": "attacks/laser_active.svg",
+      "png": "png/attacks/laser_active.png",
+      "size": [
+        512,
+        64
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 512,
+          "h": 28,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "beam",
+        "flicker",
+        "stretch-x"
+      ],
+      "description": "Лазерный луч: белое ядро, огненные края, свечение. Тянется по ширине."
+    },
+    {
+      "id": "laser_thick_telegraph",
+      "category": "attacks",
+      "svg": "attacks/laser_thick_telegraph.svg",
+      "png": "png/attacks/laser_thick_telegraph.png",
+      "size": [
+        512,
+        192
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "telegraph",
+        "blink",
+        "stretch-x"
+      ],
+      "description": "Предупреждение о толстом лазере."
+    },
+    {
+      "id": "laser_thick_active",
+      "category": "attacks",
+      "svg": "attacks/laser_thick_active.svg",
+      "png": "png/attacks/laser_thick_active.png",
+      "size": [
+        512,
+        192
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 512,
+          "h": 104,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "beam",
+        "flicker",
+        "stretch-x"
+      ],
+      "description": "Толстый лазер на полэкрана."
+    },
+    {
+      "id": "laser_emitter",
+      "category": "attacks",
+      "svg": "attacks/laser_emitter.svg",
+      "png": "png/attacks/laser_emitter.png",
+      "size": [
+        96,
+        96
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 24,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "spin"
+      ],
+      "description": "Излучатель лазера: ставится в начало луча, крутится перед выстрелом."
+    },
+    {
+      "id": "cross_laser_telegraph",
+      "category": "attacks",
+      "svg": "attacks/cross_laser_telegraph.svg",
+      "png": "png/attacks/cross_laser_telegraph.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "telegraph",
+        "blink"
+      ],
+      "description": "Предупреждение о лазерном кресте."
+    },
+    {
+      "id": "cross_laser_active",
+      "category": "attacks",
+      "svg": "attacks/cross_laser_active.svg",
+      "png": "png/attacks/cross_laser_active.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 512,
+          "h": 28,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "type": "rect",
+          "w": 28,
+          "h": 512,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "beam",
+        "spin"
+      ],
+      "description": "Лазерный крест со вспышкой в центре. Часто вращается."
+    },
+    {
+      "id": "pillar_telegraph",
+      "category": "attacks",
+      "svg": "attacks/pillar_telegraph.svg",
+      "png": "png/attacks/pillar_telegraph.png",
+      "size": [
+        128,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "telegraph",
+        "blink",
+        "stretch-y"
+      ],
+      "description": "Предупреждение о падающей колонне."
+    },
+    {
+      "id": "pillar_active",
+      "category": "attacks",
+      "svg": "attacks/pillar_active.svg",
+      "png": "png/attacks/pillar_active.png",
+      "size": [
+        128,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 96,
+          "h": 512,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "stretch-y"
+      ],
+      "description": "Сплошная колонна-стена. Тянется по высоте."
+    },
+    {
+      "id": "wall_block",
+      "category": "attacks",
+      "svg": "attacks/wall_block.svg",
+      "png": "png/attacks/wall_block.png",
+      "size": [
+        128,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 112,
+          "h": 112,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "block"
+      ],
+      "description": "Блок-стена: из таких собирают коридоры и лабиринты."
+    },
+    {
+      "id": "falling_block_telegraph",
+      "category": "attacks",
+      "svg": "attacks/falling_block_telegraph.svg",
+      "png": "png/attacks/falling_block_telegraph.png",
+      "size": [
+        128,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "telegraph",
+        "blink"
+      ],
+      "description": "Предупреждение: сюда упадёт блок."
+    },
+    {
+      "id": "falling_block",
+      "category": "attacks",
+      "svg": "attacks/falling_block.svg",
+      "png": "png/attacks/falling_block.png",
+      "size": [
+        128,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 108,
+          "h": 108,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "block"
+      ],
+      "description": "Падающий ящик с крестовиной."
+    },
+    {
+      "id": "spike_single",
+      "category": "attacks",
+      "svg": "attacks/spike_single.svg",
+      "png": "png/attacks/spike_single.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "poly",
+          "points": [
+            [
+              0.0,
+              -28.0
+            ],
+            [
+              28.0,
+              28.0
+            ],
+            [
+              -28.0,
+              28.0
+            ]
+          ]
+        }
+      ],
+      "tags": [
+        "spike"
+      ],
+      "description": "Одиночный шип остриём вверх."
+    },
+    {
+      "id": "spike_row",
+      "category": "attacks",
+      "svg": "attacks/spike_row.svg",
+      "png": "png/attacks/spike_row.png",
+      "size": [
+        512,
+        64
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 512,
+          "h": 58,
+          "x": 0.0,
+          "y": 3.0
+        }
+      ],
+      "tags": [
+        "spike",
+        "stretch-x"
+      ],
+      "description": "Ряд шипов на основании: пол или потолок арены."
+    },
+    {
+      "id": "spike_ball",
+      "category": "attacks",
+      "svg": "attacks/spike_ball.svg",
+      "png": "png/attacks/spike_ball.png",
+      "size": [
+        128,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 44,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "spin"
+      ],
+      "description": "Шипастый шар."
+    },
+    {
+      "id": "saw_blade",
+      "category": "attacks",
+      "svg": "attacks/saw_blade.svg",
+      "png": "png/attacks/saw_blade.png",
+      "size": [
+        128,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 56,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "spin"
+      ],
+      "description": "Циркулярная пила. Быстро вращается."
+    },
+    {
+      "id": "shockwave_ring",
+      "category": "attacks",
+      "svg": "attacks/shockwave_ring.svg",
+      "png": "png/attacks/shockwave_ring.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "ring",
+          "r": 108,
+          "thickness": 12,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "expand"
+      ],
+      "description": "Ударная волна: кольцо расширяется от центра."
+    },
+    {
+      "id": "shockwave_thin",
+      "category": "attacks",
+      "svg": "attacks/shockwave_thin.svg",
+      "png": "png/attacks/shockwave_thin.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "ring",
+          "r": 118,
+          "thickness": 5,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "expand"
+      ],
+      "description": "Тонкая ударная волна."
+    },
+    {
+      "id": "ring_gap",
+      "category": "attacks",
+      "svg": "attacks/ring_gap.svg",
+      "png": "png/attacks/ring_gap.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "ring",
+          "r": 108,
+          "thickness": 16,
+          "x": 0,
+          "y": 0,
+          "arc": [
+            30,
+            330
+          ]
+        }
+      ],
+      "tags": [
+        "spin",
+        "expand"
+      ],
+      "description": "Кольцо с проходом: игрок должен проскочить в щель. Вращается."
+    },
+    {
+      "id": "pulse_telegraph",
+      "category": "attacks",
+      "svg": "attacks/pulse_telegraph.svg",
+      "png": "png/attacks/pulse_telegraph.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "telegraph",
+        "blink"
+      ],
+      "description": "Предупреждение о круговом взрыве."
+    },
+    {
+      "id": "pulse_active",
+      "category": "attacks",
+      "svg": "attacks/pulse_active.svg",
+      "png": "png/attacks/pulse_active.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 112,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "pulse"
+      ],
+      "description": "Круговой взрыв: заливка на месте предупреждения."
+    },
+    {
+      "id": "bomb_core",
+      "category": "attacks",
+      "svg": "attacks/bomb_core.svg",
+      "png": "png/attacks/bomb_core.png",
+      "size": [
+        96,
+        96
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 30,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "pulse"
+      ],
+      "description": "Бомба: пульсирует несколько тактов и взрывается пулями."
+    },
+    {
+      "id": "bomb_armed",
+      "category": "attacks",
+      "svg": "attacks/bomb_armed.svg",
+      "png": "png/attacks/bomb_armed.png",
+      "size": [
+        128,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 30,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "blink"
+      ],
+      "description": "Взведённая бомба с пунктирным радиусом взрыва."
+    },
+    {
+      "id": "explosion_burst",
+      "category": "attacks",
+      "svg": "attacks/explosion_burst.svg",
+      "png": "png/attacks/explosion_burst.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 96,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "expand"
+      ],
+      "description": "Вспышка взрыва (1–2 кадра после бомбы)."
+    },
+    {
+      "id": "shrapnel_ring",
+      "category": "attacks",
+      "svg": "attacks/shrapnel_ring.svg",
+      "png": "png/attacks/shrapnel_ring.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 12,
+          "x": 100.0,
+          "y": 0.0
+        },
+        {
+          "type": "circle",
+          "r": 12,
+          "x": 86.6,
+          "y": 50.0
+        },
+        {
+          "type": "circle",
+          "r": 12,
+          "x": 50.0,
+          "y": 86.6
+        },
+        {
+          "type": "circle",
+          "r": 12,
+          "x": 0.0,
+          "y": 100.0
+        },
+        {
+          "type": "circle",
+          "r": 12,
+          "x": -50.0,
+          "y": 86.6
+        },
+        {
+          "type": "circle",
+          "r": 12,
+          "x": -86.6,
+          "y": 50.0
+        },
+        {
+          "type": "circle",
+          "r": 12,
+          "x": -100.0,
+          "y": 0.0
+        },
+        {
+          "type": "circle",
+          "r": 12,
+          "x": -86.6,
+          "y": -50.0
+        },
+        {
+          "type": "circle",
+          "r": 12,
+          "x": -50.0,
+          "y": -86.6
+        },
+        {
+          "type": "circle",
+          "r": 12,
+          "x": -0.0,
+          "y": -100.0
+        },
+        {
+          "type": "circle",
+          "r": 12,
+          "x": 50.0,
+          "y": -86.6
+        },
+        {
+          "type": "circle",
+          "r": 12,
+          "x": 86.6,
+          "y": -50.0
+        }
+      ],
+      "tags": [
+        "expand",
+        "pattern"
+      ],
+      "description": "Кольцо осколков, разлетающихся от центра."
+    },
+    {
+      "id": "rotating_bar",
+      "category": "attacks",
+      "svg": "attacks/rotating_bar.svg",
+      "png": "png/attacks/rotating_bar.png",
+      "size": [
+        512,
+        64
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 496,
+          "h": 28,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "spin",
+        "stretch-x"
+      ],
+      "description": "Вращающаяся балка с осью в центре."
+    },
+    {
+      "id": "spinner_cross",
+      "category": "attacks",
+      "svg": "attacks/spinner_cross.svg",
+      "png": "png/attacks/spinner_cross.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 240,
+          "h": 32,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "type": "rect",
+          "w": 32,
+          "h": 240,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "spin"
+      ],
+      "description": "Крестовина из двух балок: вращается в центре арены."
+    },
+    {
+      "id": "spinner_tri",
+      "category": "attacks",
+      "svg": "attacks/spinner_tri.svg",
+      "png": "png/attacks/spinner_tri.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 118,
+          "h": 30,
+          "x": 59.0,
+          "y": 0.0
+        },
+        {
+          "type": "rect",
+          "w": 118,
+          "h": 30,
+          "x": -29.5,
+          "y": 51.1,
+          "angle": 120
+        },
+        {
+          "type": "rect",
+          "w": 118,
+          "h": 30,
+          "x": -29.5,
+          "y": -51.1,
+          "angle": 240
+        }
+      ],
+      "tags": [
+        "spin"
+      ],
+      "description": "Трёхлопастная вертушка."
+    },
+    {
+      "id": "homing_missile",
+      "category": "attacks",
+      "svg": "attacks/homing_missile.svg",
+      "png": "png/attacks/homing_missile.png",
+      "size": [
+        96,
+        48
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 66,
+          "h": 24,
+          "x": 9.0,
+          "y": 0.0
+        }
+      ],
+      "tags": [
+        "directional"
+      ],
+      "description": "Самонаводящаяся ракета с огненным хвостом."
+    },
+    {
+      "id": "wave_band",
+      "category": "attacks",
+      "svg": "attacks/wave_band.svg",
+      "png": "png/attacks/wave_band.png",
+      "size": [
+        512,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "polyline",
+          "thickness": 18,
+          "points": [
+            [
+              -256.0,
+              0.0
+            ],
+            [
+              -224.0,
+              24.0
+            ],
+            [
+              -192.0,
+              34.0
+            ],
+            [
+              -160.0,
+              24.0
+            ],
+            [
+              -128.0,
+              0.0
+            ],
+            [
+              -96.0,
+              -24.0
+            ],
+            [
+              -64.0,
+              -34.0
+            ],
+            [
+              -32.0,
+              -24.0
+            ],
+            [
+              0.0,
+              -0.0
+            ],
+            [
+              32.0,
+              24.0
+            ],
+            [
+              64.0,
+              34.0
+            ],
+            [
+              96.0,
+              24.0
+            ],
+            [
+              128.0,
+              0.0
+            ],
+            [
+              160.0,
+              -24.0
+            ],
+            [
+              192.0,
+              -34.0
+            ],
+            [
+              224.0,
+              -24.0
+            ],
+            [
+              256.0,
+              -0.0
+            ]
+          ]
+        }
+      ],
+      "tags": [
+        "beam",
+        "stretch-x"
+      ],
+      "description": "Синусоидальная волна-лента. Ползёт по экрану."
+    },
+    {
+      "id": "zigzag_beam",
+      "category": "attacks",
+      "svg": "attacks/zigzag_beam.svg",
+      "png": "png/attacks/zigzag_beam.png",
+      "size": [
+        512,
+        96
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "polyline",
+          "thickness": 14,
+          "points": [
+            [
+              -256.0,
+              -28.0
+            ],
+            [
+              -224.0,
+              28.0
+            ],
+            [
+              -192.0,
+              -28.0
+            ],
+            [
+              -160.0,
+              28.0
+            ],
+            [
+              -128.0,
+              -28.0
+            ],
+            [
+              -96.0,
+              28.0
+            ],
+            [
+              -64.0,
+              -28.0
+            ],
+            [
+              -32.0,
+              28.0
+            ],
+            [
+              0.0,
+              -28.0
+            ],
+            [
+              32.0,
+              28.0
+            ],
+            [
+              64.0,
+              -28.0
+            ],
+            [
+              96.0,
+              28.0
+            ],
+            [
+              128.0,
+              -28.0
+            ],
+            [
+              160.0,
+              28.0
+            ],
+            [
+              192.0,
+              -28.0
+            ],
+            [
+              224.0,
+              28.0
+            ],
+            [
+              256.0,
+              -28.0
+            ]
+          ]
+        }
+      ],
+      "tags": [
+        "beam",
+        "flicker",
+        "stretch-x"
+      ],
+      "description": "Зигзагообразный разряд-молния."
+    },
+    {
+      "id": "spiral_arms",
+      "category": "attacks",
+      "svg": "attacks/spiral_arms.svg",
+      "png": "png/attacks/spiral_arms.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 3.0,
+          "x": 16.0,
+          "y": 0.0
+        },
+        {
+          "type": "circle",
+          "r": 3.7,
+          "x": 25.1,
+          "y": 10.3
+        },
+        {
+          "type": "circle",
+          "r": 4.3,
+          "x": 27.3,
+          "y": 26.8
+        },
+        {
+          "type": "circle",
+          "r": 5.0,
+          "x": 19.5,
+          "y": 45.3
+        },
+        {
+          "type": "circle",
+          "r": 5.7,
+          "x": 1.2,
+          "y": 60.4
+        },
+        {
+          "type": "circle",
+          "r": 6.3,
+          "x": -25.8,
+          "y": 66.8
+        },
+        {
+          "type": "circle",
+          "r": 7.0,
+          "x": -56.7,
+          "y": 60.1
+        },
+        {
+          "type": "circle",
+          "r": 7.7,
+          "x": -85.4,
+          "y": 38.8
+        },
+        {
+          "type": "circle",
+          "r": 8.3,
+          "x": -104.8,
+          "y": 4.1
+        },
+        {
+          "type": "circle",
+          "r": 9.0,
+          "x": -109.0,
+          "y": -39.7
+        },
+        {
+          "type": "circle",
+          "r": 3.0,
+          "x": -8.0,
+          "y": 13.9
+        },
+        {
+          "type": "circle",
+          "r": 3.7,
+          "x": -21.4,
+          "y": 16.6
+        },
+        {
+          "type": "circle",
+          "r": 4.3,
+          "x": -36.8,
+          "y": 10.3
+        },
+        {
+          "type": "circle",
+          "r": 5.0,
+          "x": -49.0,
+          "y": -5.7
+        },
+        {
+          "type": "circle",
+          "r": 5.7,
+          "x": -52.9,
+          "y": -29.2
+        },
+        {
+          "type": "circle",
+          "r": 6.3,
+          "x": -44.9,
+          "y": -55.7
+        },
+        {
+          "type": "circle",
+          "r": 7.0,
+          "x": -23.7,
+          "y": -79.2
+        },
+        {
+          "type": "circle",
+          "r": 7.7,
+          "x": 9.1,
+          "y": -93.3
+        },
+        {
+          "type": "circle",
+          "r": 8.3,
+          "x": 48.9,
+          "y": -92.8
+        },
+        {
+          "type": "circle",
+          "r": 9.0,
+          "x": 88.9,
+          "y": -74.6
+        },
+        {
+          "type": "circle",
+          "r": 3.0,
+          "x": -8.0,
+          "y": -13.9
+        },
+        {
+          "type": "circle",
+          "r": 3.7,
+          "x": -3.7,
+          "y": -26.9
+        },
+        {
+          "type": "circle",
+          "r": 4.3,
+          "x": 9.5,
+          "y": -37.0
+        },
+        {
+          "type": "circle",
+          "r": 5.0,
+          "x": 29.5,
+          "y": -39.6
+        },
+        {
+          "type": "circle",
+          "r": 5.7,
+          "x": 51.8,
+          "y": -31.2
+        },
+        {
+          "type": "circle",
+          "r": 6.3,
+          "x": 70.7,
+          "y": -11.1
+        },
+        {
+          "type": "circle",
+          "r": 7.0,
+          "x": 80.4,
+          "y": 19.1
+        },
+        {
+          "type": "circle",
+          "r": 7.7,
+          "x": 76.3,
+          "y": 54.5
+        },
+        {
+          "type": "circle",
+          "r": 8.3,
+          "x": 55.9,
+          "y": 88.7
+        },
+        {
+          "type": "circle",
+          "r": 9.0,
+          "x": 20.1,
+          "y": 114.2
+        }
+      ],
+      "tags": [
+        "spin",
+        "pattern"
+      ],
+      "description": "Трёхрукавная спираль из пуль (вращающийся узор)."
+    },
+    {
+      "id": "bullet_ring",
+      "category": "attacks",
+      "svg": "attacks/bullet_ring.svg",
+      "png": "png/attacks/bullet_ring.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 8,
+          "x": 100.0,
+          "y": 0.0
+        },
+        {
+          "type": "circle",
+          "r": 8,
+          "x": 92.4,
+          "y": 38.3
+        },
+        {
+          "type": "circle",
+          "r": 8,
+          "x": 70.7,
+          "y": 70.7
+        },
+        {
+          "type": "circle",
+          "r": 8,
+          "x": 38.3,
+          "y": 92.4
+        },
+        {
+          "type": "circle",
+          "r": 8,
+          "x": 0.0,
+          "y": 100.0
+        },
+        {
+          "type": "circle",
+          "r": 8,
+          "x": -38.3,
+          "y": 92.4
+        },
+        {
+          "type": "circle",
+          "r": 8,
+          "x": -70.7,
+          "y": 70.7
+        },
+        {
+          "type": "circle",
+          "r": 8,
+          "x": -92.4,
+          "y": 38.3
+        },
+        {
+          "type": "circle",
+          "r": 8,
+          "x": -100.0,
+          "y": 0.0
+        },
+        {
+          "type": "circle",
+          "r": 8,
+          "x": -92.4,
+          "y": -38.3
+        },
+        {
+          "type": "circle",
+          "r": 8,
+          "x": -70.7,
+          "y": -70.7
+        },
+        {
+          "type": "circle",
+          "r": 8,
+          "x": -38.3,
+          "y": -92.4
+        },
+        {
+          "type": "circle",
+          "r": 8,
+          "x": -0.0,
+          "y": -100.0
+        },
+        {
+          "type": "circle",
+          "r": 8,
+          "x": 38.3,
+          "y": -92.4
+        },
+        {
+          "type": "circle",
+          "r": 8,
+          "x": 70.7,
+          "y": -70.7
+        },
+        {
+          "type": "circle",
+          "r": 8,
+          "x": 92.4,
+          "y": -38.3
+        }
+      ],
+      "tags": [
+        "expand",
+        "pattern"
+      ],
+      "description": "Кольцо из 16 пуль — классический залп во все стороны."
+    },
+    {
+      "id": "bullet_fan",
+      "category": "attacks",
+      "svg": "attacks/bullet_fan.svg",
+      "png": "png/attacks/bullet_fan.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.0938,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 8,
+          "x": 89.0,
+          "y": -64.7
+        },
+        {
+          "type": "circle",
+          "r": 8,
+          "x": 104.6,
+          "y": -34.0
+        },
+        {
+          "type": "circle",
+          "r": 8,
+          "x": 110.0,
+          "y": 0.0
+        },
+        {
+          "type": "circle",
+          "r": 8,
+          "x": 104.6,
+          "y": 34.0
+        },
+        {
+          "type": "circle",
+          "r": 8,
+          "x": 89.0,
+          "y": 64.7
+        },
+        {
+          "type": "circle",
+          "r": 8,
+          "x": 153.7,
+          "y": -111.7
+        },
+        {
+          "type": "circle",
+          "r": 8,
+          "x": 173.6,
+          "y": -77.3
+        },
+        {
+          "type": "circle",
+          "r": 8,
+          "x": 185.8,
+          "y": -39.5
+        },
+        {
+          "type": "circle",
+          "r": 8,
+          "x": 190.0,
+          "y": 0.0
+        },
+        {
+          "type": "circle",
+          "r": 8,
+          "x": 185.8,
+          "y": 39.5
+        },
+        {
+          "type": "circle",
+          "r": 8,
+          "x": 173.6,
+          "y": 77.3
+        },
+        {
+          "type": "circle",
+          "r": 8,
+          "x": 153.7,
+          "y": 111.7
+        }
+      ],
+      "tags": [
+        "pattern"
+      ],
+      "description": "Веер пуль из точки слева (точка привязки — источник залпа)."
+    },
+    {
+      "id": "cone_telegraph",
+      "category": "attacks",
+      "svg": "attacks/cone_telegraph.svg",
+      "png": "png/attacks/cone_telegraph.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        0,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "telegraph",
+        "blink"
+      ],
+      "description": "Предупреждение о конусном ударе 60°. Привязка — вершина слева."
+    },
+    {
+      "id": "cone_active",
+      "category": "attacks",
+      "svg": "attacks/cone_active.svg",
+      "png": "png/attacks/cone_active.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        0,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "sector",
+          "r": 500,
+          "arc": [
+            -30,
+            30
+          ],
+          "x": 0,
+          "y": 0.0
+        }
+      ],
+      "tags": [
+        "beam",
+        "flicker"
+      ],
+      "description": "Конусный удар-выдох на 60°. Привязка — вершина слева."
+    },
+    {
+      "id": "grid_cell_telegraph",
+      "category": "attacks",
+      "svg": "attacks/grid_cell_telegraph.svg",
+      "png": "png/attacks/grid_cell_telegraph.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "telegraph",
+        "blink"
+      ],
+      "description": "Клетка пола перед ударом (атаки по сетке)."
+    },
+    {
+      "id": "grid_cell_active",
+      "category": "attacks",
+      "svg": "attacks/grid_cell_active.svg",
+      "png": "png/attacks/grid_cell_active.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 60,
+          "h": 60,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "pulse"
+      ],
+      "description": "Клетка пола, которая бьёт."
+    },
+    {
+      "id": "beat_square",
+      "category": "attacks",
+      "svg": "attacks/beat_square.svg",
+      "png": "png/attacks/beat_square.png",
+      "size": [
+        128,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 114,
+          "h": 114,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "pulse"
+      ],
+      "description": "Квадрат, который пульсирует строго в такт."
+    },
+    {
+      "id": "crusher",
+      "category": "attacks",
+      "svg": "attacks/crusher.svg",
+      "png": "png/attacks/crusher.png",
+      "size": [
+        256,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 248,
+          "h": 120,
+          "x": 0.0,
+          "y": 0.0
+        }
+      ],
+      "tags": [
+        "block"
+      ],
+      "description": "Пресс с зубьями: опускается сверху и давит."
+    },
+    {
+      "id": "shuriken",
+      "category": "attacks",
+      "svg": "attacks/shuriken.svg",
+      "png": "png/attacks/shuriken.png",
+      "size": [
+        96,
+        96
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 30,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "spin"
+      ],
+      "description": "Сюрикен-вертушка."
+    },
+    {
+      "id": "orbit_shards",
+      "category": "attacks",
+      "svg": "attacks/orbit_shards.svg",
+      "png": "png/attacks/orbit_shards.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 10,
+          "x": 96.0,
+          "y": 0.0
+        },
+        {
+          "type": "circle",
+          "r": 10,
+          "x": 67.9,
+          "y": 67.9
+        },
+        {
+          "type": "circle",
+          "r": 10,
+          "x": 0.0,
+          "y": 96.0
+        },
+        {
+          "type": "circle",
+          "r": 10,
+          "x": -67.9,
+          "y": 67.9
+        },
+        {
+          "type": "circle",
+          "r": 10,
+          "x": -96.0,
+          "y": 0.0
+        },
+        {
+          "type": "circle",
+          "r": 10,
+          "x": -67.9,
+          "y": -67.9
+        },
+        {
+          "type": "circle",
+          "r": 10,
+          "x": -0.0,
+          "y": -96.0
+        },
+        {
+          "type": "circle",
+          "r": 10,
+          "x": 67.9,
+          "y": -67.9
+        }
+      ],
+      "tags": [
+        "spin",
+        "pattern"
+      ],
+      "description": "Восемь осколков по орбите: вращаются вокруг босса или игрока."
+    },
+    {
+      "id": "warning_sign",
+      "category": "attacks",
+      "svg": "attacks/warning_sign.svg",
+      "png": "png/attacks/warning_sign.png",
+      "size": [
+        128,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "telegraph",
+        "blink"
+      ],
+      "description": "Знак «!» перед опасной атакой."
+    },
+    {
+      "id": "warning_arrow",
+      "category": "attacks",
+      "svg": "attacks/warning_arrow.svg",
+      "png": "png/attacks/warning_arrow.png",
+      "size": [
+        128,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "telegraph",
+        "blink",
+        "directional"
+      ],
+      "description": "Стрелка с краю экрана: оттуда прилетит атака."
+    },
+    {
+      "id": "snake_head",
+      "category": "attacks",
+      "svg": "attacks/snake_head.svg",
+      "png": "png/attacks/snake_head.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 24,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "directional"
+      ],
+      "description": "Голова змейки: за ней тянется цепочка сегментов."
+    },
+    {
+      "id": "snake_segment",
+      "category": "attacks",
+      "svg": "attacks/snake_segment.svg",
+      "png": "png/attacks/snake_segment.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 18,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "chain"
+      ],
+      "description": "Сегмент тела змейки."
+    },
+    {
+      "id": "snake_tail",
+      "category": "attacks",
+      "svg": "attacks/snake_tail.svg",
+      "png": "png/attacks/snake_tail.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 12,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "chain"
+      ],
+      "description": "Хвост змейки (смотрит назад, влево)."
+    },
+    {
+      "id": "boss_core_hex",
+      "category": "bosses",
+      "svg": "bosses/boss_core_hex.svg",
+      "png": "png/bosses/boss_core_hex.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 96,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "pulse",
+        "spin"
+      ],
+      "description": "Ядро босса из вложенных шестиугольников."
+    },
+    {
+      "id": "boss_core_rings",
+      "category": "bosses",
+      "svg": "bosses/boss_core_rings.svg",
+      "png": "png/bosses/boss_core_rings.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 52,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "type": "ring",
+          "r": 110,
+          "thickness": 16,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "spin"
+      ],
+      "description": "Ядро в кольцах с разрывами. Кольца можно вращать в разные стороны."
+    },
+    {
+      "id": "boss_shell_arc",
+      "category": "bosses",
+      "svg": "bosses/boss_shell_arc.svg",
+      "png": "png/bosses/boss_shell_arc.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "ring",
+          "r": 106,
+          "thickness": 32,
+          "x": 0,
+          "y": 0,
+          "arc": [
+            -45,
+            45
+          ]
+        }
+      ],
+      "tags": [
+        "spin"
+      ],
+      "description": "Сегмент брони (90°). Четыре копии с поворотом образуют оболочку вокруг ядра."
+    },
+    {
+      "id": "boss_crown",
+      "category": "bosses",
+      "svg": "bosses/boss_crown.svg",
+      "png": "png/bosses/boss_crown.png",
+      "size": [
+        256,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 224,
+          "h": 108,
+          "x": 0.0,
+          "y": -6.0
+        }
+      ],
+      "tags": [
+        "spike"
+      ],
+      "description": "Корона из шипов — сверху на ядре босса."
+    },
+    {
+      "id": "boss_arm",
+      "category": "bosses",
+      "svg": "bosses/boss_arm.svg",
+      "png": "png/bosses/boss_arm.png",
+      "size": [
+        384,
+        64
+      ],
+      "anchor": [
+        0.0625,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "poly",
+          "points": [
+            [
+              0.0,
+              -22.0
+            ],
+            [
+              276.0,
+              -10.0
+            ],
+            [
+              356.0,
+              0.0
+            ],
+            [
+              276.0,
+              10.0
+            ],
+            [
+              0.0,
+              22.0
+            ]
+          ]
+        }
+      ],
+      "tags": [
+        "spin"
+      ],
+      "description": "Рука-клинок босса. Точка привязки — сустав слева, вокруг него махать."
+    },
+    {
+      "id": "boss_lunar",
+      "category": "bosses",
+      "svg": "bosses/boss_lunar.svg",
+      "png": "png/bosses/boss_lunar.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "poly",
+          "points": [
+            [
+              -0.0,
+              -100.0
+            ],
+            [
+              -25.9,
+              -96.6
+            ],
+            [
+              -50.0,
+              -86.6
+            ],
+            [
+              -70.7,
+              -70.7
+            ],
+            [
+              -86.6,
+              -50.0
+            ],
+            [
+              -96.6,
+              -25.9
+            ],
+            [
+              -100.0,
+              0.0
+            ],
+            [
+              -96.6,
+              25.9
+            ],
+            [
+              -86.6,
+              50.0
+            ],
+            [
+              -70.7,
+              70.7
+            ],
+            [
+              -50.0,
+              86.6
+            ],
+            [
+              -25.9,
+              96.6
+            ],
+            [
+              0.0,
+              100.0
+            ],
+            [
+              -24.9,
+              83.3
+            ],
+            [
+              -33.5,
+              66.7
+            ],
+            [
+              -39.0,
+              50.0
+            ],
+            [
+              -42.4,
+              33.3
+            ],
+            [
+              -44.4,
+              16.7
+            ],
+            [
+              -45.0,
+              0.0
+            ],
+            [
+              -44.4,
+              -16.7
+            ],
+            [
+              -42.4,
+              -33.3
+            ],
+            [
+              -39.0,
+              -50.0
+            ],
+            [
+              -33.5,
+              -66.7
+            ],
+            [
+              -24.9,
+              -83.3
+            ]
+          ]
+        },
+        {
+          "type": "circle",
+          "r": 7,
+          "x": 58.0,
+          "y": -100.5
+        },
+        {
+          "type": "circle",
+          "r": 7,
+          "x": 100.5,
+          "y": -58.0
+        },
+        {
+          "type": "circle",
+          "r": 7,
+          "x": 116.0,
+          "y": 0.0
+        },
+        {
+          "type": "circle",
+          "r": 7,
+          "x": 100.5,
+          "y": 58.0
+        },
+        {
+          "type": "circle",
+          "r": 7,
+          "x": 58.0,
+          "y": 100.5
+        }
+      ],
+      "tags": [
+        "pulse"
+      ],
+      "description": "Лунный босс: огромный огненный серп со свитой из пуль."
+    },
+    {
+      "id": "boss_minion_diamond",
+      "category": "bosses",
+      "svg": "bosses/boss_minion_diamond.svg",
+      "png": "png/bosses/boss_minion_diamond.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 22,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "spin"
+      ],
+      "description": "Приспешник-ромб."
+    },
+    {
+      "id": "boss_minion_tri",
+      "category": "bosses",
+      "svg": "bosses/boss_minion_tri.svg",
+      "png": "png/bosses/boss_minion_tri.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 20,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "directional"
+      ],
+      "description": "Приспешник-треугольник, летит остриём вперёд."
+    },
+    {
+      "id": "boss_minion_square",
+      "category": "bosses",
+      "svg": "bosses/boss_minion_square.svg",
+      "png": "png/bosses/boss_minion_square.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": true,
+      "hitbox": [
+        {
+          "type": "rect",
+          "w": 44,
+          "h": 44,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "spin"
+      ],
+      "description": "Приспешник-квадрат с крестом."
+    },
+    {
+      "id": "player_square",
+      "category": "player",
+      "svg": "player/player_square.svg",
+      "png": "png/player/player_square.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 10,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "player"
+      ],
+      "description": "Игрок-квадрат."
+    },
+    {
+      "id": "player_circle",
+      "category": "player",
+      "svg": "player/player_circle.svg",
+      "png": "png/player/player_circle.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 10,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "player"
+      ],
+      "description": "Игрок-круг."
+    },
+    {
+      "id": "player_triangle",
+      "category": "player",
+      "svg": "player/player_triangle.svg",
+      "png": "png/player/player_triangle.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 10,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "player",
+        "directional"
+      ],
+      "description": "Игрок-треугольник."
+    },
+    {
+      "id": "player_diamond",
+      "category": "player",
+      "svg": "player/player_diamond.svg",
+      "png": "png/player/player_diamond.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 10,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "player"
+      ],
+      "description": "Игрок-ромб."
+    },
+    {
+      "id": "player_hex",
+      "category": "player",
+      "svg": "player/player_hex.svg",
+      "png": "png/player/player_hex.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 10,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "player"
+      ],
+      "description": "Игрок-шестиугольник."
+    },
+    {
+      "id": "player_diamond_violet",
+      "category": "player",
+      "svg": "player/player_diamond_violet.svg",
+      "png": "png/player/player_diamond_violet.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 10,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "player"
+      ],
+      "description": "Игрок-ромб, фиолетовый — для кооператива."
+    },
+    {
+      "id": "player_diamond_yellow",
+      "category": "player",
+      "svg": "player/player_diamond_yellow.svg",
+      "png": "png/player/player_diamond_yellow.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 10,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "player"
+      ],
+      "description": "Игрок-ромб, жёлтый — для кооператива."
+    },
+    {
+      "id": "player_diamond_blue",
+      "category": "player",
+      "svg": "player/player_diamond_blue.svg",
+      "png": "png/player/player_diamond_blue.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 10,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "player"
+      ],
+      "description": "Игрок-ромб, синий — для кооператива."
+    },
+    {
+      "id": "player_hurt",
+      "category": "player",
+      "svg": "player/player_hurt.svg",
+      "png": "png/player/player_hurt.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "player",
+        "blink"
+      ],
+      "description": "Кадр получения урона: белая вспышка."
+    },
+    {
+      "id": "player_shield",
+      "category": "player",
+      "svg": "player/player_shield.svg",
+      "png": "png/player/player_shield.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": [
+        {
+          "type": "circle",
+          "r": 10,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "tags": [
+        "player",
+        "pulse"
+      ],
+      "description": "Игрок под щитом."
+    },
+    {
+      "id": "player_ghost",
+      "category": "player",
+      "svg": "player/player_ghost.svg",
+      "png": "png/player/player_ghost.png",
+      "size": [
+        48,
+        48
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "player",
+        "blink"
+      ],
+      "description": "Призрак: неуязвимость после урона или возрождение."
+    },
+    {
+      "id": "player_dash_trail",
+      "category": "player",
+      "svg": "player/player_dash_trail.svg",
+      "png": "png/player/player_dash_trail.png",
+      "size": [
+        128,
+        48
+      ],
+      "anchor": [
+        1,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "player",
+        "fx"
+      ],
+      "description": "След рывка. Привязка — правый край, ставится позади игрока."
+    },
+    {
+      "id": "player_fragment_1",
+      "category": "player",
+      "svg": "player/player_fragment_1.svg",
+      "png": "png/player/player_fragment_1.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "player",
+        "fx",
+        "spin"
+      ],
+      "description": "Осколок игрока при «смерти» (разлетаются в стороны)."
+    },
+    {
+      "id": "player_fragment_2",
+      "category": "player",
+      "svg": "player/player_fragment_2.svg",
+      "png": "png/player/player_fragment_2.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "player",
+        "fx",
+        "spin"
+      ],
+      "description": "Осколок игрока при «смерти» (разлетаются в стороны)."
+    },
+    {
+      "id": "player_fragment_3",
+      "category": "player",
+      "svg": "player/player_fragment_3.svg",
+      "png": "png/player/player_fragment_3.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "player",
+        "fx",
+        "spin"
+      ],
+      "description": "Осколок игрока при «смерти» (разлетаются в стороны)."
+    },
+    {
+      "id": "player_fragment_4",
+      "category": "player",
+      "svg": "player/player_fragment_4.svg",
+      "png": "png/player/player_fragment_4.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "player",
+        "fx",
+        "spin"
+      ],
+      "description": "Осколок игрока при «смерти» (разлетаются в стороны)."
+    },
+    {
+      "id": "glow_soft_white",
+      "category": "fx",
+      "svg": "fx/glow_soft_white.svg",
+      "png": "png/fx/glow_soft_white.png",
+      "size": [
+        128,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "fx",
+        "pulse"
+      ],
+      "description": "Мягкое белое свечение. Подкладывается под объекты."
+    },
+    {
+      "id": "glow_soft_hazard",
+      "category": "fx",
+      "svg": "fx/glow_soft_hazard.svg",
+      "png": "png/fx/glow_soft_hazard.png",
+      "size": [
+        128,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "fx",
+        "pulse"
+      ],
+      "description": "Мягкое огненное свечение. Подкладывается под объекты."
+    },
+    {
+      "id": "glow_soft_player",
+      "category": "fx",
+      "svg": "fx/glow_soft_player.svg",
+      "png": "png/fx/glow_soft_player.png",
+      "size": [
+        128,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "fx",
+        "pulse"
+      ],
+      "description": "Мягкое мятное свечение. Подкладывается под объекты."
+    },
+    {
+      "id": "beam_flare",
+      "category": "fx",
+      "svg": "fx/beam_flare.svg",
+      "png": "png/fx/beam_flare.png",
+      "size": [
+        128,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "fx",
+        "flicker"
+      ],
+      "description": "Блик в начале или конце луча."
+    },
+    {
+      "id": "flash_burst",
+      "category": "fx",
+      "svg": "fx/flash_burst.svg",
+      "png": "png/fx/flash_burst.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "fx",
+        "expand"
+      ],
+      "description": "Белая вспышка на сильную долю (экранный акцент)."
+    },
+    {
+      "id": "beat_ring",
+      "category": "fx",
+      "svg": "fx/beat_ring.svg",
+      "png": "png/fx/beat_ring.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "fx",
+        "expand"
+      ],
+      "description": "Тонкое кольцо, расходится на каждый удар музыки."
+    },
+    {
+      "id": "hit_spark",
+      "category": "fx",
+      "svg": "fx/hit_spark.svg",
+      "png": "png/fx/hit_spark.png",
+      "size": [
+        128,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "fx",
+        "expand"
+      ],
+      "description": "Искры от попадания или столкновения."
+    },
+    {
+      "id": "speed_lines",
+      "category": "fx",
+      "svg": "fx/speed_lines.svg",
+      "png": "png/fx/speed_lines.png",
+      "size": [
+        256,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "fx",
+        "flicker"
+      ],
+      "description": "Линии скорости для рывков и быстрых участков."
+    },
+    {
+      "id": "hazard_stripes",
+      "category": "fx",
+      "svg": "fx/hazard_stripes.svg",
+      "png": "png/fx/hazard_stripes.png",
+      "size": [
+        128,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "fx",
+        "telegraph",
+        "tile"
+      ],
+      "description": "Бесшовная текстура полос для зон предупреждения."
+    },
+    {
+      "id": "telegraph_corners",
+      "category": "fx",
+      "svg": "fx/telegraph_corners.svg",
+      "png": "png/fx/telegraph_corners.png",
+      "size": [
+        128,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "fx",
+        "telegraph",
+        "blink"
+      ],
+      "description": "Уголки-рамка для выделения зоны атаки. Растягиваются."
+    },
+    {
+      "id": "smoke_puff",
+      "category": "fx",
+      "svg": "fx/smoke_puff.svg",
+      "png": "png/fx/smoke_puff.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "fx",
+        "expand"
+      ],
+      "description": "Облачко дыма после взрыва или приземления."
+    },
+    {
+      "id": "dust_dot",
+      "category": "fx",
+      "svg": "fx/dust_dot.svg",
+      "png": "png/fx/dust_dot.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "fx",
+        "twinkle"
+      ],
+      "description": "Пылинка для фона."
+    },
+    {
+      "id": "ember",
+      "category": "fx",
+      "svg": "fx/ember.svg",
+      "png": "png/fx/ember.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "fx",
+        "twinkle"
+      ],
+      "description": "Тлеющая искра (летит от огненных атак)."
+    },
+    {
+      "id": "trail_dot",
+      "category": "fx",
+      "svg": "fx/trail_dot.svg",
+      "png": "png/fx/trail_dot.png",
+      "size": [
+        16,
+        16
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "fx",
+        "player"
+      ],
+      "description": "Точка следа за игроком."
+    },
+    {
+      "id": "health_pip_full",
+      "category": "ui",
+      "svg": "ui/health_pip_full.svg",
+      "png": "png/ui/health_pip_full.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "ui"
+      ],
+      "description": "Ячейка здоровья: полная."
+    },
+    {
+      "id": "health_pip_empty",
+      "category": "ui",
+      "svg": "ui/health_pip_empty.svg",
+      "png": "png/ui/health_pip_empty.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "ui"
+      ],
+      "description": "Ячейка здоровья: пустая."
+    },
+    {
+      "id": "beat_marker",
+      "category": "ui",
+      "svg": "ui/beat_marker.svg",
+      "png": "png/ui/beat_marker.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "ui",
+        "pulse"
+      ],
+      "description": "Метка доли на шкале ритма."
+    },
+    {
+      "id": "beat_marker_strong",
+      "category": "ui",
+      "svg": "ui/beat_marker_strong.svg",
+      "png": "png/ui/beat_marker_strong.png",
+      "size": [
+        32,
+        32
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "ui",
+        "pulse"
+      ],
+      "description": "Метка сильной доли."
+    },
+    {
+      "id": "progress_bar_frame",
+      "category": "ui",
+      "svg": "ui/progress_bar_frame.svg",
+      "png": "png/ui/progress_bar_frame.png",
+      "size": [
+        512,
+        32
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "ui",
+        "stretch-x"
+      ],
+      "description": "Рамка полосы прогресса уровня."
+    },
+    {
+      "id": "progress_bar_fill",
+      "category": "ui",
+      "svg": "ui/progress_bar_fill.svg",
+      "png": "png/ui/progress_bar_fill.png",
+      "size": [
+        512,
+        32
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "ui",
+        "stretch-x"
+      ],
+      "description": "Заливка полосы прогресса (обрезать по доле пройденного)."
+    },
+    {
+      "id": "checkpoint_marker",
+      "category": "ui",
+      "svg": "ui/checkpoint_marker.svg",
+      "png": "png/ui/checkpoint_marker.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "ui"
+      ],
+      "description": "Флажок контрольной точки."
+    },
+    {
+      "id": "level_node",
+      "category": "ui",
+      "svg": "ui/level_node.svg",
+      "png": "png/ui/level_node.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "ui",
+        "pulse"
+      ],
+      "description": "Узел уровня на карте: открыт."
+    },
+    {
+      "id": "level_node_cleared",
+      "category": "ui",
+      "svg": "ui/level_node_cleared.svg",
+      "png": "png/ui/level_node_cleared.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "ui"
+      ],
+      "description": "Узел уровня: пройден."
+    },
+    {
+      "id": "level_node_locked",
+      "category": "ui",
+      "svg": "ui/level_node_locked.svg",
+      "png": "png/ui/level_node_locked.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "harmful": false,
+      "hitbox": null,
+      "tags": [
+        "ui"
+      ],
+      "description": "Узел уровня: закрыт."
+    }
+  ]
+}

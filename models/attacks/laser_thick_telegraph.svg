@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="192" viewBox="0 0 512 192">
+  <title>laser_thick_telegraph</title>
+  <rect x="0" y="24" width="512" height="144" fill="#FF5A3C" fill-opacity="0.1"/>
+  <polygon points="0,24 0,24 14,24 0,38" fill="#FF5A3C" fill-opacity="0.12"/>
+  <polygon points="0,72 48,24 62,24 0,86" fill="#FF5A3C" fill-opacity="0.12"/>
+  <polygon points="0,120 96,24 110,24 0,134" fill="#FF5A3C" fill-opacity="0.12"/>
+  <polygon points="144,24 158,24 14,168 0,168" fill="#FF5A3C" fill-opacity="0.12"/>
+  <polygon points="192,24 206,24 62,168 48,168" fill="#FF5A3C" fill-opacity="0.12"/>
+  <polygon points="240,24 254,24 110,168 96,168" fill="#FF5A3C" fill-opacity="0.12"/>
+  <polygon points="288,24 302,24 158,168 144,168" fill="#FF5A3C" fill-opacity="0.12"/>
+  <polygon points="336,24 350,24 206,168 192,168" fill="#FF5A3C" fill-opacity="0.12"/>
+  <polygon points="384,24 398,24 254,168 240,168" fill="#FF5A3C" fill-opacity="0.12"/>
+  <polygon points="432,24 446,24 302,168 288,168" fill="#FF5A3C" fill-opacity="0.12"/>
+  <polygon points="480,24 494,24 350,168 336,168" fill="#FF5A3C" fill-opacity="0.12"/>
+  <polygon points="512,40 512,54 398,168 384,168" fill="#FF5A3C" fill-opacity="0.12"/>
+  <polygon points="512,88 512,102 446,168 432,168" fill="#FF5A3C" fill-opacity="0.12"/>
+  <polygon points="512,136 512,150 494,168 480,168" fill="#FF5A3C" fill-opacity="0.12"/>
+  <line x1="0" y1="24" x2="512" y2="24" stroke="#FF5A3C" stroke-width="2.5" stroke-opacity="0.85" stroke-dasharray="18 12"/>
+  <line x1="0" y1="168" x2="512" y2="168" stroke="#FF5A3C" stroke-width="2.5" stroke-opacity="0.85" stroke-dasharray="18 12"/>
+</svg>

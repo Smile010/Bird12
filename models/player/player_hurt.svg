@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <title>player_hurt</title>
+  <defs><radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFF6EC" stop-opacity="0.6"/><stop offset="0.45" stop-color="#FFF6EC" stop-opacity="0.33"/><stop offset="1" stop-color="#FFF6EC" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="24" cy="24" r="24" fill="url(#glow)"/>
+  <polygon points="24,8.4 39.6,24 24,39.6 8.4,24" fill="#FFF6EC" stroke="#4FF0D2" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

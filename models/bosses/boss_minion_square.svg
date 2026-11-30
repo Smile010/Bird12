@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>boss_minion_square</title>
+  <defs><radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FF5A3C" stop-opacity="0.3"/><stop offset="0.45" stop-color="#FF5A3C" stop-opacity="0.17"/><stop offset="1" stop-color="#FF5A3C" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="32" cy="32" r="32" fill="url(#glow)"/>
+  <rect x="10" y="10" width="44" height="44" rx="6" fill="#FF5A3C" stroke="#FFC15E" stroke-width="2.5"/>
+  <line x1="20" y1="20" x2="44" y2="44" stroke="#B3242C" stroke-width="5" stroke-linecap="round"/>
+  <line x1="44" y1="20" x2="20" y2="44" stroke="#B3242C" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="4" fill="#FFF6EC"/>
+</svg>

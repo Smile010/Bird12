@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>beam_flare</title>
+  <defs><radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFC15E" stop-opacity="0.6"/><stop offset="0.15" stop-color="#FFC15E" stop-opacity="0.6"/><stop offset="1" stop-color="#FFC15E" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="64" cy="64" r="64" fill="url(#glow)"/>
+  <polygon points="64,4 69.66,58.34 124,64 69.66,69.66 64,124 58.34,69.66 4,64 58.34,58.34" fill="#FFF6EC"/>
+  <polygon points="88.04,39.96 70,64 88.04,88.04 64,70 39.96,88.04 58,64 39.96,39.96 64,58" fill="#FFF6EC" fill-opacity="0.7"/>
+  <circle cx="64" cy="64" r="12" fill="#FFF6EC"/>
+</svg>

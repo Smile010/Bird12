@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>boss_core_hex</title>
+  <defs><radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FF5A3C" stop-opacity="0.35"/><stop offset="0.6" stop-color="#FF5A3C" stop-opacity="0.35"/><stop offset="1" stop-color="#FF5A3C" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="128" cy="128" r="128" fill="url(#glow)"/>
+  <polygon points="128,18 223.26,73 223.26,183 128,238 32.74,183 32.74,73" fill="#B3242C" stroke="#FF5A3C" stroke-width="6" stroke-linejoin="round"/>
+  <polygon points="128,48 197.28,88 197.28,168 128,208 58.72,168 58.72,88" fill="#FF5A3C" stroke="#FFC15E" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="178,128 153,171.3 103,171.3 78,128 103,84.7 153,84.7" fill="#FFC15E" fill-opacity="0.9"/>
+  <circle cx="128" cy="128" r="22" fill="#FFF6EC"/>
+</svg>

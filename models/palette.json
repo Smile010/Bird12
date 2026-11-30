@@ -1,0 +1,17 @@
+{
+  "background": "#0B0D1A",
+  "hazard": "#FF5A3C",
+  "hazard_hot": "#FFC15E",
+  "hazard_dark": "#B3242C",
+  "white": "#FFF6EC",
+  "player": "#4FF0D2",
+  "player_violet": "#A890FF",
+  "player_yellow": "#FFE066",
+  "player_blue": "#5CA8FF",
+  "moon": "#DDE2FF",
+  "moon_shade": "#9EA6D8",
+  "moon_dark": "#5B6399",
+  "neutral": "#232848",
+  "neutral_light": "#434A7E",
+  "ui": "#A890FF"
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <title>player_diamond</title>
+  <defs><radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#4FF0D2" stop-opacity="0.4"/><stop offset="0.45" stop-color="#4FF0D2" stop-opacity="0.22"/><stop offset="1" stop-color="#4FF0D2" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="24" cy="24" r="24" fill="url(#glow)"/>
+  <polygon points="24,8.4 39.6,24 24,39.6 8.4,24" fill="#4FF0D2" stroke="#FFF6EC" stroke-opacity="0.4" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="24,17.45 30.55,24 24,30.55 17.45,24" fill="#FFF6EC" fill-opacity="0.9"/>
+</svg>

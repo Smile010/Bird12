@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>orbit_shards</title>
+  <circle cx="128" cy="128" r="96" fill="none" stroke="#FF5A3C" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="4 8"/>
+  <polygon points="224,142 231,120 224,125 217,120" fill="#FF5A3C" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="185.98,205.78 206.49,195.18 198,193.76 196.59,185.28" fill="#FF5A3C" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="114,224 136,231 131,224 136,217" fill="#FF5A3C" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="50.22,185.98 60.82,206.49 62.24,198 70.72,196.59" fill="#FF5A3C" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="32,114 25,136 32,131 39,136" fill="#FF5A3C" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="70.02,50.22 49.51,60.82 58,62.24 59.41,70.72" fill="#FF5A3C" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="142,32 120,25 125,32 120,39" fill="#FF5A3C" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="205.78,70.02 195.18,49.51 193.76,58 185.28,59.41" fill="#FF5A3C" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

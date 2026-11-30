@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <title>bubble</title>
+  <circle cx="24" cy="24" r="20" fill="#FF5A3C" fill-opacity="0.18" stroke="#FF5A3C" stroke-width="2.5"/>
+  <path d="M10.84,19.21 A14 14 0 0 1 19.21,10.84" fill="none" stroke="#FFF6EC" stroke-width="2.5" stroke-opacity="0.8" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>boss_core_rings</title>
+  <defs><radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FF5A3C" stop-opacity="0.3"/><stop offset="0.5" stop-color="#FF5A3C" stop-opacity="0.3"/><stop offset="1" stop-color="#FF5A3C" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="128" cy="128" r="128" fill="url(#glow)"/>
+  <path d="M244.21,148.49 A118 118 0 0 1 148.49,244.21 L145.71,228.45 A102 102 0 0 0 228.45,145.71 Z" fill="#FF5A3C" stroke="#FFC15E" stroke-width="1.5"/>
+  <path d="M107.51,244.21 A118 118 0 0 1 11.79,148.49 L27.55,145.71 A102 102 0 0 0 110.29,228.45 Z" fill="#FF5A3C" stroke="#FFC15E" stroke-width="1.5"/>
+  <path d="M11.79,107.51 A118 118 0 0 1 107.51,11.79 L110.29,27.55 A102 102 0 0 0 27.55,110.29 Z" fill="#FF5A3C" stroke="#FFC15E" stroke-width="1.5"/>
+  <path d="M148.49,11.79 A118 118 0 0 1 244.21,107.51 L228.45,110.29 A102 102 0 0 0 145.71,27.55 Z" fill="#FF5A3C" stroke="#FFC15E" stroke-width="1.5"/>
+  <path d="M196.94,185.85 A90 90 0 0 1 59.06,185.85 L69.78,176.85 A76 76 0 0 0 186.22,176.85 Z" fill="#B3242C" stroke="#FF5A3C" stroke-width="1.5"/>
+  <path d="M43.43,158.78 A90 90 0 0 1 112.37,39.37 L114.8,53.15 A76 76 0 0 0 56.58,153.99 Z" fill="#B3242C" stroke="#FF5A3C" stroke-width="1.5"/>
+  <path d="M143.63,39.37 A90 90 0 0 1 212.57,158.78 L199.42,153.99 A76 76 0 0 0 141.2,53.15 Z" fill="#B3242C" stroke="#FF5A3C" stroke-width="1.5"/>
+  <defs><radialGradient id="core" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFF6EC" stop-opacity="1"/><stop offset="0.4" stop-color="#FFC15E" stop-opacity="1"/><stop offset="1" stop-color="#FF5A3C" stop-opacity="1"/></radialGradient></defs>
+  <circle cx="128" cy="128" r="52" fill="url(#core)"/>
+  <circle cx="128" cy="128" r="36" fill="none" stroke="#B3242C" stroke-width="3"/>
+  <circle cx="128" cy="128" r="14" fill="#FFF6EC"/>
+</svg>

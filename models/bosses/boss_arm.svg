@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="64" viewBox="0 0 384 64">
+  <title>boss_arm</title>
+  <polygon points="24,10 300,22 380,32 300,42 24,54" fill="#FF5A3C" stroke="#FFC15E" stroke-width="2" stroke-linejoin="round"/>
+  <line x1="48" y1="32" x2="340" y2="32" stroke="#FFF6EC" stroke-width="2.5" stroke-opacity="0.7"/>
+  <circle cx="150" cy="32" r="10" fill="#B3242C" stroke="#FFC15E" stroke-width="2"/>
+  <circle cx="260" cy="32" r="8" fill="#B3242C" stroke="#FFC15E" stroke-width="2"/>
+  <circle cx="24" cy="32" r="24" fill="#B3242C" stroke="#FFC15E" stroke-width="3"/>
+  <circle cx="24" cy="32" r="8" fill="#FFF6EC"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="48" viewBox="0 0 96 48">
+  <title>homing_missile</title>
+  <defs><linearGradient id="flame" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFC15E" stop-opacity="0"/><stop offset="1" stop-color="#FFC15E" stop-opacity="0.95"/></linearGradient></defs>
+  <polygon points="24,16 2,24 24,32" fill="url(#flame)"/>
+  <polygon points="26,13 12,2 38,13" fill="#B3242C" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="26,35 12,46 38,35" fill="#B3242C" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M90,24 Q78,10 60,12 L24,12 L24,36 L60,36 Q78,38 90,24 Z" fill="#FF5A3C" stroke="#FFC15E" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="62" cy="24" r="5" fill="#FFF6EC"/>
+</svg>

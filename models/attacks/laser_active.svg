@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="64" viewBox="0 0 512 64">
+  <title>laser_active</title>
+  <defs><linearGradient id="beamGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5A3C" stop-opacity="0"/><stop offset="0.3" stop-color="#FF5A3C" stop-opacity="0.4"/><stop offset="0.5" stop-color="#FF5A3C" stop-opacity="0.75"/><stop offset="0.7" stop-color="#FF5A3C" stop-opacity="0.4"/><stop offset="1" stop-color="#FF5A3C" stop-opacity="0"/></linearGradient></defs>
+  <rect x="0" y="0" width="512" height="64" fill="url(#beamGlow)"/>
+  <rect x="0" y="18" width="512" height="28" fill="#FF5A3C"/>
+  <rect x="0" y="23.04" width="512" height="17.92" fill="#FFC15E" fill-opacity="0.55"/>
+  <rect x="0" y="28" width="512" height="8" rx="4" fill="#FFF6EC"/>
+  <line x1="0" y1="18" x2="512" y2="18" stroke="#FFC15E" stroke-width="1.5" stroke-opacity="0.9"/>
+  <line x1="0" y1="46" x2="512" y2="46" stroke="#FFC15E" stroke-width="1.5" stroke-opacity="0.9"/>
+</svg>

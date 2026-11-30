@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>sun_flare</title>
+  <defs><radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FF5A3C" stop-opacity="0.5"/><stop offset="0.42" stop-color="#FF5A3C" stop-opacity="0.5"/><stop offset="1" stop-color="#FF5A3C" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="128" cy="128" r="128" fill="url(#glow)"/>
+  <polygon points="183.31,119.24 252,128 183.31,136.76" fill="#FF5A3C" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="179.55,149.88 214.6,178 172.72,161.7" fill="#FFC15E" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="163.24,171.52 190,235.39 148.07,180.28" fill="#FF5A3C" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="134.82,183.58 128,228 121.18,183.58" fill="#FFC15E" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="107.93,180.28 66,235.39 92.76,171.52" fill="#FF5A3C" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="83.28,161.7 41.4,178 76.45,149.88" fill="#FFC15E" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="72.69,136.76 4,128 72.69,119.24" fill="#FF5A3C" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="76.45,106.12 41.4,78 83.28,94.3" fill="#FFC15E" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="92.76,84.48 66,20.61 107.93,75.72" fill="#FF5A3C" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="121.18,72.42 128,28 134.82,72.42" fill="#FFC15E" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="148.07,75.72 190,20.61 163.24,84.48" fill="#FF5A3C" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="172.72,94.3 214.6,78 179.55,106.12" fill="#FFC15E" stroke="#FFC15E" stroke-width="1.5" stroke-linejoin="round"/>
+  <defs><radialGradient id="disc" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFF6EC" stop-opacity="1"/><stop offset="0.45" stop-color="#FFC15E" stop-opacity="1"/><stop offset="1" stop-color="#FF5A3C" stop-opacity="1"/></radialGradient></defs>
+  <circle cx="128" cy="128" r="62" fill="url(#disc)"/>
+  <circle cx="128" cy="128" r="46" fill="none" stroke="#FFF6EC" stroke-opacity="0.5" stroke-width="2"/>
+</svg>

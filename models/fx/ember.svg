@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <title>ember</title>
+  <defs><radialGradient id="g" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFC15E" stop-opacity="1"/><stop offset="0.5" stop-color="#FF5A3C" stop-opacity="0.6"/><stop offset="1" stop-color="#FF5A3C" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="8" cy="8" r="8" fill="url(#g)"/>
+</svg>
